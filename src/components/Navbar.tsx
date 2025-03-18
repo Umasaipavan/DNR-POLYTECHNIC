@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
+  { name: 'Notice Board', path: '/notice-board' },
+  { name: 'Courses', path: '/courses' },
   { name: 'Departments', path: '/departments' },
   { name: 'Admissions', path: '/admissions' },
   { name: 'Facilities', path: '/facilities' },
