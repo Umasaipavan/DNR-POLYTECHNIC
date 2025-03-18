@@ -9,6 +9,7 @@ const navItems = [
   { name: 'About', path: '/about' },
   { name: 'Notice Board', path: '/notice-board' },
   { name: 'Courses', path: '/courses' },
+  { name: 'Departments', path: '/departments' },
   { name: 'FAQ', path: '/faq' },
   { name: 'Achievements', path: '/achievements' },
   { name: 'Resources', path: '/resources' },

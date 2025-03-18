@@ -1,9 +1,9 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Index from "./pages/Index";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
@@ -17,6 +17,7 @@ import ParentPortal from "./pages/ParentPortal";
 import CampusTour from "./pages/CampusTour";
 import SocialMedia from "./pages/SocialMedia";
 import Newsletter from "./pages/Newsletter";
+import Departments from "./pages/Departments";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/notice-board" element={<NoticeBoard />} />
           <Route path="/courses" element={<CourseDetails />} />
+          <Route path="/departments" element={<Departments />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/resources" element={<Resources />} />
