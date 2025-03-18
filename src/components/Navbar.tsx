@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -9,16 +9,19 @@ const navItems = [
   { name: 'About', path: '/about' },
   { name: 'Notice Board', path: '/notice-board' },
   { name: 'Courses', path: '/courses' },
-  { name: 'Departments', path: '/departments' },
-  { name: 'Admissions', path: '/admissions' },
-  { name: 'Facilities', path: '/facilities' },
-  { name: 'Faculty', path: '/faculty' },
-  { name: 'Gallery', path: '/gallery' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'FAQ', path: '/faq' },
+  { name: 'Achievements', path: '/achievements' },
+  { name: 'Resources', path: '/resources' },
+  { name: 'Faculty Recruitment', path: '/faculty-recruitment' },
+  { name: 'Parent Portal', path: '/parent-portal' },
+  { name: 'Campus Tour', path: '/campus-tour' },
+  { name: 'Social Media', path: '/social-media' },
+  { name: 'Newsletter', path: '/newsletter' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-200">
@@ -31,12 +34,15 @@ export default function Navbar() {
           </div>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className="text-gray-700 hover:text-primary transition-colors duration-200"
+                className={cn(
+                  "text-gray-700 hover:text-primary transition-colors duration-200",
+                  location.pathname === item.path && "text-primary font-medium"
+                )}
               >
                 {item.name}
               </Link>
@@ -67,7 +73,12 @@ export default function Navbar() {
             <Link
               key={item.name}
               to={item.path}
-              className="block px-3 py-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md"
+              className={cn(
+                "block px-3 py-2 rounded-md",
+                location.pathname === item.path
+                  ? "bg-primary/10 text-primary font-medium"
+                  : "text-gray-700 hover:text-primary hover:bg-gray-50"
+              )}
               onClick={() => setIsOpen(false)}
             >
               {item.name}

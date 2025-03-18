@@ -9,6 +9,14 @@ import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import NoticeBoard from "./pages/NoticeBoard";
 import CourseDetails from "./pages/CourseDetails";
+import FAQ from "./pages/FAQ";
+import Achievements from "./pages/Achievements";
+import Resources from "./pages/Resources";
+import FacultyRecruitment from "./pages/FacultyRecruitment";
+import ParentPortal from "./pages/ParentPortal";
+import CampusTour from "./pages/CampusTour";
+import SocialMedia from "./pages/SocialMedia";
+import Newsletter from "./pages/Newsletter";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +31,14 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/notice-board" element={<NoticeBoard />} />
           <Route path="/courses" element={<CourseDetails />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/achievements" element={<Achievements />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/faculty-recruitment" element={<FacultyRecruitment />} />
+          <Route path="/parent-portal" element={<ParentPortal />} />
+          <Route path="/campus-tour" element={<CampusTour />} />
+          <Route path="/social-media" element={<SocialMedia />} />
+          <Route path="/newsletter" element={<Newsletter />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
