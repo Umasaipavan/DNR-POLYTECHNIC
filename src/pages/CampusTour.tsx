@@ -1,4 +1,3 @@
-
 import { Camera, Map, Image as ImageIcon, Info } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,56 +9,56 @@ const campusLocations = [
     id: 1,
     name: "Main Academic Building",
     description: "The central hub for classrooms, administrative offices, and faculty rooms.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Academic+Building",
+    imageUrl: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop",
     icon: ImageIcon
   },
   {
     id: 2,
     name: "Computer Science Labs",
     description: "State-of-the-art computer labs equipped with the latest hardware and software for practical training.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=CS+Labs",
+    imageUrl: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   },
   {
     id: 3,
     name: "Mechanical Engineering Workshop",
     description: "Comprehensive workshop with modern machinery for hands-on mechanical engineering training.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Mechanical+Workshop",
+    imageUrl: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   },
   {
     id: 4,
     name: "Electronics Labs",
     description: "Fully-equipped electronics laboratories for circuit design, simulation, and testing.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Electronics+Labs",
+    imageUrl: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   },
   {
     id: 5,
     name: "Library & Knowledge Center",
     description: "Spacious library with thousands of books, digital resources, and study areas.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Library",
+    imageUrl: "https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   },
   {
     id: 6,
     name: "Student Hostel",
     description: "Modern hostel facilities with comfortable accommodations, dining hall, and recreation areas.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Student+Hostel",
+    imageUrl: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   },
   {
     id: 7,
     name: "Sports Complex",
     description: "Comprehensive sports facilities including cricket field, basketball court, and indoor games.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Sports+Complex",
+    imageUrl: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   },
   {
     id: 8,
     name: "Cafeteria",
     description: "Spacious cafeteria serving nutritious and affordable meals throughout the day.",
-    imageUrl: "https://placehold.co/600x400/e6f7ff/0078b3?text=Cafeteria",
+    imageUrl: "https://images.unsplash.com/photo-1606788075819-9574a6edfab3?q=80&w=1000&auto=format&fit=crop",
     icon: Camera
   }
 ];

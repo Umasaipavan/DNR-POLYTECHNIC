@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Mail, MailOpen, CheckCircle, Bell, Calendar, FileText, Briefcase } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
@@ -15,7 +14,7 @@ const newsletterIssues = [
     title: "DNR Polytechnic Newsletter - March 2024",
     description: "Featuring the latest campus events, student achievements, and upcoming admissions information.",
     date: "March 15, 2024",
-    thumbnail: "https://placehold.co/600x400/e6f7ff/0078b3?text=March+2024+Newsletter",
+    thumbnail: "https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=1000&auto=format&fit=crop",
     icon: FileText
   },
   {
@@ -23,7 +22,7 @@ const newsletterIssues = [
     title: "DNR Polytechnic Newsletter - February 2024",
     description: "Highlights from Technical Symposium, placement statistics, and faculty recognition.",
     date: "February 12, 2024",
-    thumbnail: "https://placehold.co/600x400/e6f7ff/0078b3?text=February+2024+Newsletter",
+    thumbnail: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop",
     icon: FileText
   },
   {
@@ -31,7 +30,7 @@ const newsletterIssues = [
     title: "DNR Polytechnic Newsletter - January 2024",
     description: "New year special edition with updates on new laboratory equipment and academic achievements.",
     date: "January 10, 2024",
-    thumbnail: "https://placehold.co/600x400/e6f7ff/0078b3?text=January+2024+Newsletter",
+    thumbnail: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1000&auto=format&fit=crop",
     icon: FileText
   }
 ];
