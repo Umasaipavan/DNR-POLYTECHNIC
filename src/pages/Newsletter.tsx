@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Mail, MailOpen, CheckCircle, Bell, Calendar, FileText } from 'lucide-react';
+import { Mail, MailOpen, CheckCircle, Bell, Calendar, FileText, Briefcase } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -222,7 +222,7 @@ const Newsletter = () => {
                   </li>
                   
                   <li className="flex items-start space-x-3">
-                    <BriefcaseIcon className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                    <Briefcase className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                     <div>
                       <h4 className="font-medium">Career Opportunities</h4>
                       <p className="text-gray-600">
