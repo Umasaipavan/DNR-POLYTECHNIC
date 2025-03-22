@@ -80,7 +80,7 @@ const CourseDetails = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold flex items-center mb-2">
-                    <BriefcaseIcon className="h-5 w-5 mr-2 text-primary" />
+                    <Briefcase className="h-5 w-5 mr-2 text-primary" />
                     Career Opportunities
                   </h3>
                   <ul className="list-disc list-inside text-gray-600">
