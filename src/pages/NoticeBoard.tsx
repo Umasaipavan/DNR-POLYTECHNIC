@@ -1,5 +1,6 @@
 
 import { Bell, Calendar, Megaphone } from 'lucide-react';
+import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -33,6 +34,7 @@ const notices = [
 const NoticeBoard = () => {
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navbar />
       <PageHeader 
         title="Notice Board" 
         description="Stay updated with the latest announcements and important dates"

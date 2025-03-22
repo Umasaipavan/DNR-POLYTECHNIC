@@ -1,5 +1,6 @@
 
-import { Book, BriefcaseIcon, GraduationCap } from 'lucide-react';
+import { Book, Briefcase, GraduationCap } from 'lucide-react';
+import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -43,6 +44,7 @@ const courses = [
 const CourseDetails = () => {
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navbar />
       <PageHeader 
         title="Course Details" 
         description="Explore our comprehensive diploma programs"

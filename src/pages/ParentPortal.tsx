@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { User, Key, BarChart, Calendar, Clock } from 'lucide-react';
+import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -69,6 +70,7 @@ const ParentPortal = () => {
   if (!isLoggedIn) {
     return (
       <div className="min-h-screen bg-gray-50">
+        <Navbar />
         <PageHeader 
           title="Parent Portal" 
           description="Monitor your ward's academic progress and attendance"
@@ -145,6 +147,7 @@ const ParentPortal = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navbar />
       <PageHeader 
         title="Parent Portal" 
         description="Monitor your ward's academic progress and attendance"

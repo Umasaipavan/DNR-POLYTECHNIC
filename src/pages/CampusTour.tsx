@@ -1,4 +1,6 @@
+
 import { Camera, Map, Image as ImageIcon, Info } from 'lucide-react';
+import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -66,6 +68,7 @@ const campusLocations = [
 const CampusTour = () => {
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navbar />
       <PageHeader 
         title="Campus Tour" 
         description="Explore our state-of-the-art facilities and vibrant campus life"

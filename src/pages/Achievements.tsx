@@ -1,5 +1,6 @@
 
 import { Award, Trophy, Star, Medal, Users } from 'lucide-react';
+import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -80,6 +81,7 @@ const achievementData = {
 const Achievements = () => {
   return (
     <div className="min-h-screen bg-gray-50">
+      <Navbar />
       <PageHeader 
         title="Achievements & Awards" 
         description="Celebrating excellence and recognition in academia and beyond"
