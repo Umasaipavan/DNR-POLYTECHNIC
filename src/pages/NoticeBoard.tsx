@@ -41,17 +41,31 @@ const NoticeBoard = () => {
       />
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {notices.map((notice) => (
-            <Card key={notice.id} className="hover:shadow-lg transition-shadow">
+          {notices.map((notice, index) => (
+            <Card 
+              key={notice.id} 
+              className="hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+              style={{ 
+                animationDelay: `${index * 150}ms`,
+                opacity: 0,
+                animation: 'fade-in 0.5s ease-out forwards',
+              }}
+            >
               <CardHeader className="flex flex-row items-center space-x-4">
-                <notice.icon className="h-6 w-6 text-primary" />
-                <CardTitle className="text-lg">{notice.title}</CardTitle>
+                <div className="transition-all duration-300 hover:scale-110">
+                  <notice.icon className="h-6 w-6 text-primary" />
+                </div>
+                <CardTitle className="text-lg group">
+                  <span className="transition-all duration-300 bg-gradient-to-r from-primary to-primary bg-[length:0%_2px] bg-no-repeat bg-left-bottom group-hover:bg-[length:100%_2px]">
+                    {notice.title}
+                  </span>
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-gray-500 mb-2">
                   {new Date(notice.date).toLocaleDateString()}
                 </p>
-                <p className="text-gray-600">{notice.content}</p>
+                <p className="text-gray-600 transition-all duration-300 hover:text-gray-900">{notice.content}</p>
               </CardContent>
             </Card>
           ))}
