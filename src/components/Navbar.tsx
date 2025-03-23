@@ -10,9 +10,9 @@ const navItems = [
   { name: 'Admissions', path: '/admissions' },
   { name: 'Courses', path: '/courses' },
   { name: 'Departments', path: '/departments' },
-  { name: 'Faculty', path: '/faculty' }, // New item
-  { name: 'Notice Board', path: '/notice-board' },
+  { name: 'Faculty', path: '/faculty' },
   { name: 'Gallery', path: '/gallery' },
+  { name: 'Notice Board', path: '/notice-board' },
   { name: 'Campus Tour', path: '/campus-tour' },
   { name: 'FAQ', path: '/faq' },
   { name: 'Achievements', path: '/achievements' },
@@ -32,7 +32,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="text-primary font-bold text-xl">
+            <Link to="/" className="text-primary font-bold text-xl transition-all duration-300 hover:scale-105">
               DNR Polytechnic
             </Link>
           </div>
@@ -44,7 +44,7 @@ export default function Navbar() {
                 key={item.name}
                 to={item.path}
                 className={cn(
-                  "text-gray-700 hover:text-primary transition-colors duration-200",
+                  "text-gray-700 hover:text-primary transition-colors duration-200 hover:scale-105",
                   location.pathname === item.path && "text-primary font-medium"
                 )}
               >
@@ -57,7 +57,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-700 hover:text-primary focus:outline-none"
+              className="text-gray-700 hover:text-primary focus:outline-none transition-colors duration-200"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -68,8 +68,8 @@ export default function Navbar() {
       {/* Mobile Navigation Menu */}
       <div
         className={cn(
-          "md:hidden transition-all duration-200 ease-in-out",
-          isOpen ? "max-h-screen" : "max-h-0 invisible"
+          "md:hidden transition-all duration-300 ease-in-out",
+          isOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 invisible"
         )}
       >
         <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200">
@@ -78,7 +78,7 @@ export default function Navbar() {
               key={item.name}
               to={item.path}
               className={cn(
-                "block px-3 py-2 rounded-md",
+                "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
                 location.pathname === item.path
                   ? "bg-primary/10 text-primary font-medium"
                   : "text-gray-700 hover:text-primary hover:bg-gray-50"

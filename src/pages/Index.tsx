@@ -1,49 +1,104 @@
-
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
 import { Link } from 'react-router-dom';
+import { 
+  BookOpen, 
+  GraduationCap, 
+  Calendar, 
+  Award, 
+  Camera,
+  Users
+} from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-const stats = [
-  { label: 'Students Enrolled', value: '2000+' },
-  { label: 'Expert Faculty', value: '100+' },
-  { label: 'Diploma Programs', value: '15+' },
-  { label: 'Years of Excellence', value: '25+' },
+const featuredLinks = [
+  {
+    title: 'Courses',
+    description: 'Explore our wide range of courses',
+    icon: <BookOpen className="h-8 w-8 text-primary" />,
+    link: '/courses',
+  },
+  {
+    title: 'Faculty',
+    description: 'Meet our experienced faculty members',
+    icon: <Users className="h-8 w-8 text-primary" />,
+    link: '/faculty',
+  },
+  {
+    title: 'Gallery',
+    description: 'View images from our campus and events',
+    icon: <Camera className="h-8 w-8 text-primary" />,
+    link: '/gallery',
+  },
+  {
+    title: 'Admissions',
+    description: 'Learn about the admission process',
+    icon: <GraduationCap className="h-8 w-8 text-primary" />,
+    link: '/admissions',
+  },
+  {
+    title: 'Notice Board',
+    description: 'Stay updated with latest announcements',
+    icon: <Calendar className="h-8 w-8 text-primary" />,
+    link: '/notice-board',
+  },
+  {
+    title: 'Achievements',
+    description: 'Celebrate our achievements and awards',
+    icon: <Award className="h-8 w-8 text-primary" />,
+    link: '/achievements',
+  },
 ];
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center animate-fade-up">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary tracking-tight">
-              Welcome to DNR Polytechnic
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
-              Shaping tomorrow's leaders through excellence in technical education. Join us in building a brighter future.
-            </p>
-            <div className="mt-8 flex justify-center gap-4">
-              <Link
-                to="/admissions"
-                className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-hover transition-colors duration-200"
-              >
-                Apply Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
-              >
-                Learn More
-              </Link>
-            </div>
+      <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 animate-fade-up">
+            Welcome to DNR Polytechnic
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8 animate-fade-up" style={{ animationDelay: '200ms' }}>
+            Empowering students with knowledge and skills for a successful career in technology and engineering
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 mb-12 animate-fade-up" style={{ animationDelay: '400ms' }}>
+            <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
+              <Link to="/admissions">Apply Now</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
+              <Link to="/campus-tour">Virtual Tour</Link>
+            </Button>
           </div>
         </div>
       </section>
-
+      
+      {/* Featured Links */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Explore DNR Polytechnic</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredLinks.map((item, index) => (
+              <Card key={item.title} className="border-2 border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 opacity-0 animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
+                <CardHeader className="pb-2">
+                  <div className="mb-2">{item.icon}</div>
+                  <CardTitle>{item.title}</CardTitle>
+                  <CardDescription>{item.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild variant="ghost" className="mt-2 w-full">
+                    <Link to={item.link}>Explore {item.title}</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+      
       {/* Stats Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
