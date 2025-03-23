@@ -10,6 +10,7 @@ const navItems = [
   { name: 'Admissions', path: '/admissions' },
   { name: 'Courses', path: '/courses' },
   { name: 'Departments', path: '/departments' },
+  { name: 'Faculty', path: '/faculty' }, // New item
   { name: 'Notice Board', path: '/notice-board' },
   { name: 'Gallery', path: '/gallery' },
   { name: 'Campus Tour', path: '/campus-tour' },

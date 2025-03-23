@@ -21,6 +21,7 @@ import Newsletter from "./pages/Newsletter";
 import Departments from "./pages/Departments";
 import Admissions from "./pages/Admissions";
 import Gallery from "./pages/Gallery";
+import Faculty from "./pages/Faculty"; // New import
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/campus-tour" element={<CampusTour />} />
           <Route path="/social-media" element={<SocialMedia />} />
           <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/faculty" element={<Faculty />} /> {/* New route */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
