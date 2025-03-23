@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -49,6 +50,14 @@ const featuredLinks = [
     icon: <Award className="h-8 w-8 text-primary" />,
     link: '/achievements',
   },
+];
+
+// Define the stats array that was previously missing
+const stats = [
+  { value: '25+', label: 'Years of Excellence' },
+  { value: '50+', label: 'Experienced Faculty' },
+  { value: '95%', label: 'Placement Rate' },
+  { value: '15,000+', label: 'Alumni Network' },
 ];
 
 const Index = () => {
