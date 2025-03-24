@@ -11,6 +11,7 @@ const navItems = [
   { name: 'Courses', path: '/courses' },
   { name: 'Departments', path: '/departments' },
   { name: 'Faculty', path: '/faculty' },
+  { name: 'Academic Calendar', path: '/academic-calendar' }, // New item
   { name: 'Gallery', path: '/gallery' },
   { name: 'Notice Board', path: '/notice-board' },
   { name: 'Campus Tour', path: '/campus-tour' },

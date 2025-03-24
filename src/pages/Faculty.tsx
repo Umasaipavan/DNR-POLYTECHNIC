@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
@@ -303,7 +302,7 @@ const Faculty = () => {
       
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         {/* Search and filter controls */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 animate-fade-up">
           <Tabs defaultValue="All Departments" value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="bg-white h-auto flex flex-wrap py-1">
               {departments.map((dept) => (
@@ -331,8 +330,12 @@ const Faculty = () => {
         
         {/* Faculty cards grid */}
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
-          {filteredFaculty.map((faculty) => (
-            <div key={faculty.id} className="perspective-2000 transform-preserve-3d h-[400px] transition-all duration-300 hover:-translate-y-1">
+          {filteredFaculty.map((faculty, index) => (
+            <div 
+              key={faculty.id} 
+              className="perspective-2000 transform-preserve-3d h-[400px] transition-all duration-300 hover:-translate-y-1 animate-fade-in"
+              style={{ animationDelay: `${index * 50}ms` }}
+            >
               <FacultyCard faculty={faculty} />
             </div>
           ))}
@@ -340,91 +343,11 @@ const Faculty = () => {
         
         {/* No results message */}
         {filteredFaculty.length === 0 && (
-          <div className="text-center py-12">
+          <div className="text-center py-12 animate-fade-up">
             <h3 className="text-lg font-medium text-gray-700 mb-2">No faculty members found</h3>
             <p className="text-gray-500">Try changing your filters or search query</p>
           </div>
         )}
-
-        {/* CSS Styles for Card Flipping */}
-        <style jsx>{`
-          :root {
-            --card-background: rgba(255, 255, 255, 0.9);
-            --card-border: rgba(0, 0, 0, 0.1);
-            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-          }
-
-          .perspective-2000 {
-            perspective: 2000px;
-          }
-
-          .transform-preserve-3d {
-            transform-style: preserve-3d;
-          }
-
-          .faculty-card {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 1rem;
-            overflow: hidden;
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease-in-out;
-            background: var(--card-background);
-            border: 1px solid var(--card-border);
-            box-shadow: var(--card-shadow);
-          }
-
-          .faculty-card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-          }
-
-          .faculty-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-          }
-
-          .faculty-card.flipped .faculty-card-inner {
-            transform: rotateY(180deg);
-          }
-
-          .faculty-card-front,
-          .faculty-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1rem;
-            background: white;
-          }
-
-          .faculty-card-back {
-            transform: rotateY(180deg);
-          }
-
-          .flip-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: auto;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            background: rgba(var(--primary), 0.1);
-            color: hsl(var(--primary));
-            transition: transform 0.3s ease-in-out, background 0.3s;
-            font-size: 0.875rem;
-          }
-
-          .flip-button:hover {
-            background: rgba(var(--primary), 0.2);
-            transform: scale(1.05);
-          }
-        `}</style>
       </div>
     </div>
   );
