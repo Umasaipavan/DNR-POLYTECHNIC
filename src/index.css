@@ -152,7 +152,7 @@
 .animate-fade-in:nth-child(9) { animation-delay: 400ms; }
 .animate-fade-in:nth-child(10) { animation-delay: 450ms; }
 
-/* Card flip animations - New Improved Version */
+/* Faculty Card animations - Updated version based on provided example */
 .faculty-card-container {
   height: 400px;
   perspective: 2000px;
@@ -161,21 +161,20 @@
 
 .faculty-card {
   position: relative;
-  width: 100%;
-  height: 100%;
   border-radius: 1rem;
   overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease-in-out;
+  height: 100%;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .faculty-card:hover {
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-}
-
-.faculty-card.flipped {
-  transform: rotateY(180deg);
+  transform: scale(1.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .faculty-card-inner {
@@ -183,7 +182,12 @@
   width: 100%;
   height: 100%;
   text-align: center;
+  transition: transform 1s cubic-bezier(0.4, 0.2, 0.2, 1);
   transform-style: preserve-3d;
+}
+
+.faculty-card.flipped .faculty-card-inner {
+  transform: rotateY(180deg);
 }
 
 .faculty-card-front,
@@ -191,8 +195,8 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   border-radius: 1rem;
   overflow: hidden;
 }
@@ -202,21 +206,37 @@
   background: white;
 }
 
-.faculty-card-front::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.8) 100%);
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.faculty-card-content {
+  height: 100%;
+  width: 100%;
+  position: relative;
 }
 
-.faculty-card:hover .faculty-card-front::before {
-  opacity: 1;
+.faculty-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease-in-out;
+}
+
+.faculty-card-image img {
+  border-radius: 1rem;
+}
+
+.flip-button {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  transition: transform 0.3s ease-in-out, background 0.3s;
+}
+
+.flip-button:hover {
+  background: rgba(0, 0, 0, 0.5);
+  transform: scale(1.1);
 }
 
 /* Academic Calendar Styles */
@@ -286,6 +306,25 @@
 .event-item:hover {
   transform: translateX(5px);
   background-color: hsl(var(--primary)/0.1);
+}
+
+/* Footer Shape Wave */
+.footer-wave {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+}
+
+.footer-wave svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 120px;
+}
+
+.footer-wave .shape-fill {
+  fill: #1a365d;
 }
 
 /* Footer animations */
