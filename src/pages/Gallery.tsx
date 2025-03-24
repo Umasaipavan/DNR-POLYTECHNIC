@@ -1,3 +1,4 @@
+
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -58,6 +59,18 @@ const galleryData: GalleryCategory[] = [
         src: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?q=80&w=1000&auto=format&fit=crop",
         alt: "Sports Field",
         caption: "Outdoor sports facilities for cricket, football and athletics"
+      },
+      {
+        id: 7,
+        src: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?q=80&w=1000&auto=format&fit=crop",
+        alt: "Administrative Building",
+        caption: "Modern administrative offices with student support services"
+      },
+      {
+        id: 8,
+        src: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1000&auto=format&fit=crop",
+        alt: "College Entrance",
+        caption: "The welcoming entrance to our prestigious campus"
       }
     ]
   },
@@ -95,6 +108,18 @@ const galleryData: GalleryCategory[] = [
         src: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=1000&auto=format&fit=crop",
         alt: "Mechanical Workshop",
         caption: "Mechanical engineering workshop with various tools and machines"
+      },
+      {
+        id: 6,
+        src: "https://images.unsplash.com/photo-1613859343966-01dba4793244?q=80&w=1000&auto=format&fit=crop",
+        alt: "Robotics Lab",
+        caption: "State-of-the-art robotics laboratory with advanced equipment"
+      },
+      {
+        id: 7,
+        src: "https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1000&auto=format&fit=crop",
+        alt: "Civil Engineering Lab",
+        caption: "Civil engineering laboratory for material testing and analysis"
       }
     ]
   },
@@ -126,6 +151,12 @@ const galleryData: GalleryCategory[] = [
         src: "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?q=80&w=1000&auto=format&fit=crop",
         alt: "Soft Skills Training",
         caption: "Workshop on communication and soft skills development"
+      },
+      {
+        id: 5,
+        src: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop",
+        alt: "Career Development",
+        caption: "Career guidance and development workshop with industry experts"
       }
     ]
   },
@@ -163,6 +194,12 @@ const galleryData: GalleryCategory[] = [
         src: "https://images.unsplash.com/photo-1504680177321-2e6a879aac86?q=80&w=1000&auto=format&fit=crop",
         alt: "Cultural Festival",
         caption: "Students showcasing their talents in the cultural festival"
+      },
+      {
+        id: 6,
+        src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1000&auto=format&fit=crop",
+        alt: "College Symposium",
+        caption: "Academic symposium with keynote speeches and panel discussions"
       }
     ]
   },
@@ -200,6 +237,49 @@ const galleryData: GalleryCategory[] = [
         src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000&auto=format&fit=crop",
         alt: "Cultural Activity",
         caption: "Students participating in cultural activities"
+      },
+      {
+        id: 6,
+        src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1000&auto=format&fit=crop",
+        alt: "Campus Hangout",
+        caption: "Students socializing and relaxing between classes"
+      },
+      {
+        id: 7,
+        src: "https://images.unsplash.com/photo-1560523160-754a9e25c68f?q=80&w=1000&auto=format&fit=crop",
+        alt: "Student Presentation",
+        caption: "Student presenting their project work to classmates"
+      }
+    ]
+  },
+  {
+    id: "achievements",
+    label: "Achievements",
+    icon: Trophy,
+    images: [
+      {
+        id: 1,
+        src: "https://images.unsplash.com/photo-1594394489019-e72a1ee9fc98?q=80&w=1000&auto=format&fit=crop",
+        alt: "National Competition Winners",
+        caption: "Our students winning the national technical competition"
+      },
+      {
+        id: 2,
+        src: "https://images.unsplash.com/photo-1589930361430-44e8b3c161a4?q=80&w=1000&auto=format&fit=crop",
+        alt: "Research Recognition",
+        caption: "Faculty receiving award for outstanding research contribution"
+      },
+      {
+        id: 3,
+        src: "https://images.unsplash.com/photo-1551410224-699683e15636?q=80&w=1000&auto=format&fit=crop",
+        alt: "Hackathon Winners",
+        caption: "Students receiving prize at the inter-college hackathon"
+      },
+      {
+        id: 4,
+        src: "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1000&auto=format&fit=crop",
+        alt: "Sports Champions",
+        caption: "Our college team winning the inter-polytechnic sports championship"
       }
     ]
   }
