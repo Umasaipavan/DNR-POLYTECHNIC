@@ -1,7 +1,9 @@
+
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import FacultyCard from '@/components/FacultyCard';
+import Footer from '@/components/Footer';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
@@ -293,14 +295,14 @@ const Faculty = () => {
   });
   
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <Navbar />
       <PageHeader 
         title="Our Faculty" 
         description="Meet our dedicated team of experienced educators and professionals"
       />
       
-      <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="flex-grow max-w-7xl mx-auto w-full py-8 px-4 sm:px-6 lg:px-8">
         {/* Search and filter controls */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 animate-fade-up">
           <Tabs defaultValue="All Departments" value={activeTab} onValueChange={setActiveTab}>
@@ -329,11 +331,11 @@ const Faculty = () => {
         </div>
         
         {/* Faculty cards grid */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredFaculty.map((faculty, index) => (
             <div 
               key={faculty.id} 
-              className="perspective-2000 transform-preserve-3d h-[400px] transition-all duration-300 hover:-translate-y-1 animate-fade-in"
+              className="faculty-card-container animate-fade-in"
               style={{ animationDelay: `${index * 50}ms` }}
             >
               <FacultyCard faculty={faculty} />
@@ -349,6 +351,8 @@ const Faculty = () => {
           </div>
         )}
       </div>
+      
+      <Footer />
     </div>
   );
 };

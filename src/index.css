@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -151,13 +152,11 @@
 .animate-fade-in:nth-child(9) { animation-delay: 400ms; }
 .animate-fade-in:nth-child(10) { animation-delay: 450ms; }
 
-/* Card flip animations */
-.perspective-2000 {
+/* Card flip animations - New Improved Version */
+.faculty-card-container {
+  height: 400px;
   perspective: 2000px;
-}
-
-.transform-preserve-3d {
-  transform-style: preserve-3d;
+  margin-bottom: 1rem;
 }
 
 .faculty-card {
@@ -166,14 +165,17 @@
   height: 100%;
   border-radius: 1rem;
   overflow: hidden;
-  perspective: 1500px;
   transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease-in-out;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .faculty-card:hover {
-  transform: scale(1.02);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.faculty-card.flipped {
+  transform: rotateY(180deg);
 }
 
 .faculty-card-inner {
@@ -181,12 +183,7 @@
   width: 100%;
   height: 100%;
   text-align: center;
-  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
   transform-style: preserve-3d;
-}
-
-.faculty-card.flipped .faculty-card-inner {
-  transform: rotateY(180deg);
 }
 
 .faculty-card-front,
@@ -194,51 +191,32 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border-radius: 1rem;
-  background: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
 }
 
 .faculty-card-back {
   transform: rotateY(180deg);
+  background: white;
 }
 
-.flip-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: auto;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  background: rgba(0, 0, 0, 0.05);
-  color: hsl(var(--primary));
-  transition: all 0.3s ease-in-out;
-  font-size: 0.875rem;
+.faculty-card-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.8) 100%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.flip-button:hover {
-  background: rgba(0, 0, 0, 0.1);
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-/* Create a pulsing animation for Avatar */
-@keyframes pulse-border {
-  0% {
-    box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(29, 78, 216, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(29, 78, 216, 0);
-  }
-}
-
-.avatar-pulse {
-  animation: pulse-border 2s infinite;
+.faculty-card:hover .faculty-card-front::before {
+  opacity: 1;
 }
 
 /* Academic Calendar Styles */
@@ -308,4 +286,34 @@
 .event-item:hover {
   transform: translateX(5px);
   background-color: hsl(var(--primary)/0.1);
+}
+
+/* Footer animations */
+footer {
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #1E3A8A, #4F46E5, #1E3A8A);
+  z-index: 10;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-effect {
+  animation: pulse 2s ease-in-out infinite;
 }

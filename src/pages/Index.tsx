@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -10,6 +9,7 @@ import {
   Users
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -52,7 +52,6 @@ const featuredLinks = [
   },
 ];
 
-// Define the stats array that was previously missing
 const stats = [
   { value: '25+', label: 'Years of Excellence' },
   { value: '50+', label: 'Experienced Faculty' },
@@ -62,7 +61,7 @@ const stats = [
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <>
       <Navbar />
       
       {/* Hero Section */}
@@ -129,7 +128,9 @@ const Index = () => {
           </div>
         </div>
       </section>
-    </div>
+      
+      <Footer />
+    </>
   );
 };
 

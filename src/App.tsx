@@ -13,7 +13,6 @@ import CourseDetails from "./pages/CourseDetails";
 import FAQ from "./pages/FAQ";
 import Achievements from "./pages/Achievements";
 import Resources from "./pages/Resources";
-import FacultyRecruitment from "./pages/FacultyRecruitment";
 import ParentPortal from "./pages/ParentPortal";
 import CampusTour from "./pages/CampusTour";
 import SocialMedia from "./pages/SocialMedia";
@@ -22,7 +21,7 @@ import Departments from "./pages/Departments";
 import Admissions from "./pages/Admissions";
 import Gallery from "./pages/Gallery";
 import Faculty from "./pages/Faculty";
-import AcademicCalendar from "./pages/AcademicCalendar"; // New import
+import AcademicCalendar from "./pages/AcademicCalendar";
 
 const queryClient = new QueryClient();
 
@@ -43,13 +42,12 @@ const App = () => (
           <Route path="/faq" element={<FAQ />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/resources" element={<Resources />} />
-          <Route path="/faculty-recruitment" element={<FacultyRecruitment />} />
           <Route path="/parent-portal" element={<ParentPortal />} />
           <Route path="/campus-tour" element={<CampusTour />} />
           <Route path="/social-media" element={<SocialMedia />} />
           <Route path="/newsletter" element={<Newsletter />} />
           <Route path="/faculty" element={<Faculty />} />
-          <Route path="/academic-calendar" element={<AcademicCalendar />} /> {/* New route */}
+          <Route path="/academic-calendar" element={<AcademicCalendar />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
