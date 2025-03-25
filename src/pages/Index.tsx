@@ -61,76 +61,25 @@ const stats = [
 
 const Index = () => {
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Announcement Bar */}
-      <div className="bg-[#001D4A] text-white py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center mb-2 md:mb-0">
-            <button className="bg-yellow-400 text-black font-medium px-3 py-1 rounded-md flex items-center mr-4">
-              <span className="mr-1">📢</span> Announcements
-            </button>
-            <span className="text-sm md:text-base">Apply Now (Last Date to Apply - 31st March 2025)</span>
-          </div>
-          <div className="flex items-center">
-            <span className="text-sm md:text-base mr-4">MBA-2025 Seat Allotment Results | Vellore | Chennai | Bhopal-Campuse</span>
-            <button className="bg-yellow-400 text-black font-medium px-3 py-1 rounded-md flex items-center">
-              <span>VIT - Campuses</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      
+    <>
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative h-[calc(100vh-132px)] w-full overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-1.jpg" 
-            alt="DNR Polytechnic Campus" 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-40"></div>
-        </div>
-        
-        <div className="relative z-10 h-full flex flex-col justify-center items-center text-white px-4">
-          <div className="bg-blue-900 bg-opacity-70 p-6 md:p-10 rounded-lg max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-yellow-400">
-              DNR makes it to the <br />
-              <span className="text-5xl md:text-6xl lg:text-7xl">World's Top 100 Polytechnics</span>
-            </h1>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-              <div className="bg-blue-800 bg-opacity-80 p-4 rounded-lg">
-                <div className="flex justify-center items-center mb-2">
-                  <span className="text-4xl md:text-5xl font-bold text-yellow-400">#142</span>
-                </div>
-                <p className="text-center text-lg">
-                  Engineering & <br />
-                  Technology Category
-                </p>
-              </div>
-              
-              <div className="bg-blue-800 bg-opacity-80 p-4 rounded-lg">
-                <div className="flex justify-center items-center mb-2">
-                  <span className="text-4xl md:text-5xl font-bold text-yellow-400">#51-100</span>
-                </div>
-                <p className="text-center text-lg">
-                  Data Science & <br />
-                  Artificial Intelligence
-                </p>
-              </div>
-              
-              <div className="bg-blue-800 bg-opacity-80 p-4 rounded-lg">
-                <div className="flex justify-center items-center mb-2">
-                  <span className="text-4xl md:text-5xl font-bold text-yellow-400">#110</span>
-                </div>
-                <p className="text-center text-lg">
-                  Computer Science & <br />
-                  Information Systems
-                </p>
-              </div>
-            </div>
+      <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 animate-fade-up">
+            Welcome to DNR Polytechnic
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8 animate-fade-up" style={{ animationDelay: '200ms' }}>
+            Empowering students with knowledge and skills for a successful career in technology and engineering
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 mb-12 animate-fade-up" style={{ animationDelay: '400ms' }}>
+            <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
+              <Link to="/admissions">Apply Now</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
+              <Link to="/campus-tour">Virtual Tour</Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -181,7 +130,7 @@ const Index = () => {
       </section>
       
       <Footer />
-    </div>
+    </>
   );
 };
 

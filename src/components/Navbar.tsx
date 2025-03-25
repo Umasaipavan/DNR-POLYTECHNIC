@@ -1,46 +1,27 @@
 
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { name: 'Home', path: '/' },
-  { 
-    name: 'About', 
-    path: '/about',
-    hasDropdown: true
-  },
-  { 
-    name: 'Academics', 
-    path: '/academics',
-    hasDropdown: true
-  },
-  { 
-    name: 'Admissions', 
-    path: '/admissions',
-    hasDropdown: true
-  },
-  { 
-    name: 'Career Development Centre', 
-    path: '/career-development',
-    hasDropdown: true
-  },
-  { 
-    name: 'International', 
-    path: '/international',
-    hasDropdown: true
-  },
-  { 
-    name: 'Research', 
-    path: '/research',
-    hasDropdown: true
-  },
-  { 
-    name: 'Campus Life', 
-    path: '/campus-life',
-    hasDropdown: true
-  },
+  { name: 'About', path: '/about' },
+  { name: 'Admissions', path: '/admissions' },
+  { name: 'Courses', path: '/courses' },
+  { name: 'Departments', path: '/departments' },
+  { name: 'Faculty', path: '/faculty' },
+  { name: 'Academic Calendar', path: '/academic-calendar' }, // New item
+  { name: 'Gallery', path: '/gallery' },
+  { name: 'Notice Board', path: '/notice-board' },
+  { name: 'Campus Tour', path: '/campus-tour' },
+  { name: 'FAQ', path: '/faq' },
+  { name: 'Achievements', path: '/achievements' },
+  { name: 'Resources', path: '/resources' },
+  { name: 'Faculty Recruitment', path: '/faculty-recruitment' },
+  { name: 'Parent Portal', path: '/parent-portal' },
+  { name: 'Social Media', path: '/social-media' },
+  { name: 'Newsletter', path: '/newsletter' },
 ];
 
 export default function Navbar() {
@@ -48,85 +29,68 @@ export default function Navbar() {
   const location = useLocation();
 
   return (
-    <>
-      {/* College Logo Bar */}
-      <div className="bg-white border-b border-gray-200 py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
-          <Link to="/" className="flex items-center">
-            <img 
-              src="/public/lovable-uploads/ad913518-35de-445e-8b3d-9c4498b9297a.png" 
-              alt="DNR Polytechnic Logo" 
-              className="h-16"
-            />
-            <div className="ml-4 border-l-2 border-gray-300 pl-4">
-              <span className="text-2xl font-bold text-primary block">DNR</span>
-              <span className="text-sm text-gray-600">Polytechnic Institute of Technology</span>
-            </div>
-          </Link>
-        </div>
-      </div>
-
-      {/* Main Navigation */}
-      <nav className="bg-[#001D4A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-14">
-            <div className="hidden md:flex items-center space-x-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={cn(
-                    "flex items-center px-3 py-2 text-sm font-medium hover:bg-blue-800 transition-colors",
-                    location.pathname === item.path && "bg-blue-800"
-                  )}
-                >
-                  {item.name}
-                  {item.hasDropdown && <ChevronDown className="ml-1 h-4 w-4" />}
-                </Link>
-              ))}
-            </div>
-
-            {/* Mobile Navigation Button */}
-            <div className="md:hidden flex items-center">
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="text-white focus:outline-none transition-colors duration-200"
-              >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
+    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16">
+          <div className="flex-shrink-0 flex items-center">
+            <Link to="/" className="text-primary font-bold text-xl transition-all duration-300 hover:scale-105">
+              DNR Polytechnic
+            </Link>
           </div>
-        </div>
-
-        {/* Mobile Navigation Menu */}
-        <div
-          className={cn(
-            "md:hidden transition-all duration-300 ease-in-out",
-            isOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 invisible"
-          )}
-        >
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-[#001D4A]">
+          
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
                 className={cn(
-                  "block px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 hover:bg-blue-800",
-                  location.pathname === item.path
-                    ? "bg-blue-800"
-                    : "text-white"
+                  "text-gray-700 hover:text-primary transition-colors duration-200 hover:scale-105",
+                  location.pathname === item.path && "text-primary font-medium"
                 )}
-                onClick={() => setIsOpen(false)}
               >
-                <div className="flex items-center justify-between">
-                  {item.name}
-                  {item.hasDropdown && <ChevronDown className="h-4 w-4" />}
-                </div>
+                {item.name}
               </Link>
             ))}
           </div>
+
+          {/* Mobile Navigation Button */}
+          <div className="md:hidden flex items-center">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-gray-700 hover:text-primary focus:outline-none transition-colors duration-200"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
-      </nav>
-    </>
+      </div>
+
+      {/* Mobile Navigation Menu */}
+      <div
+        className={cn(
+          "md:hidden transition-all duration-300 ease-in-out",
+          isOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 invisible"
+        )}
+      >
+        <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200">
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              to={item.path}
+              className={cn(
+                "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
+                location.pathname === item.path
+                  ? "bg-primary/10 text-primary font-medium"
+                  : "text-gray-700 hover:text-primary hover:bg-gray-50"
+              )}
+              onClick={() => setIsOpen(false)}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </nav>
   );
 }

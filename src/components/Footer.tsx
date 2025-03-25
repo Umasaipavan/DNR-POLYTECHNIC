@@ -2,117 +2,149 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import { Button } from './ui/button';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   
   return (
-    <footer className="bg-[#1a365d] text-white relative">
-      {/* Background Image with Transparency */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-1.jpg" 
-          alt="DNR Polytechnic" 
-          className="w-full h-full object-cover opacity-15"
-        />
+    <>
+      {/* Wave Shape */}
+      <div className="footer-wave">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="shape-fill"></path>
+        </svg>
       </div>
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-6">
-          {/* College Info */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-bold mb-2">DNR Polytechnic</h3>
-            <p className="text-sm text-gray-300">Providing quality technical education since 1985</p>
-            <div className="flex items-center gap-2 text-sm text-gray-300">
-              <MapPin className="h-4 w-4 text-[#63b3ed]" />
-              <span>123 Education Street, Engineering District, 500001</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-gray-300">
-              <Phone className="h-4 w-4 text-[#63b3ed]" />
-              <span>+91 9876543210</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-gray-300">
-              <Mail className="h-4 w-4 text-[#63b3ed]" />
-              <span>info@dnrpoly.edu</span>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-bold mb-2">Quick Links</h3>
-            <ul className="space-y-1 text-sm">
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/about">About Us</Link>
-              </li>
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/courses">Courses</Link>
-              </li>
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/faculty">Faculty</Link>
-              </li>
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/gallery">Gallery</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Student Resources */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-bold mb-2">Student Resources</h3>
-            <ul className="space-y-1 text-sm">
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/resources">Learning Resources</Link>
-              </li>
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/notice-board">Notice Board</Link>
-              </li>
-              <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                <Link to="/admissions">Admissions</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Connect with Us */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-bold mb-2">Connect with Us</h3>
-            <div className="flex gap-3">
-              <a href="#" className="h-8 w-8 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a href="#" className="h-8 w-8 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
-                <Twitter className="h-4 w-4" />
-              </a>
-              <a href="#" className="h-8 w-8 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a href="#" className="h-8 w-8 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
-                <Linkedin className="h-4 w-4" />
-              </a>
-            </div>
-            <div>
-              <form className="flex">
-                <input 
-                  type="email" 
-                  placeholder="Your email" 
-                  className="px-3 py-1 text-sm border border-[#4a5568] bg-[#2d3748] rounded-l-md focus:outline-none focus:ring-1 focus:ring-[#63b3ed] text-white w-full"
-                />
-                <button className="bg-[#3182ce] hover:bg-[#2c5282] text-white px-2 py-1 text-sm rounded-r-md transition-colors duration-300">
-                  Subscribe
-                </button>
-              </form>
-            </div>
-          </div>
+      <footer className="bg-[#1a365d] text-white pt-16 pb-8 relative">
+        {/* Background Image with Transparency */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-1.jpg" 
+            alt="DNR Polytechnic" 
+            className="w-full h-full object-cover opacity-15"
+          />
         </div>
         
-        <div className="text-center text-gray-300 text-xs">
-          <p>© {currentYear} DNR Polytechnic. All rights reserved.</p>
-          <div className="flex justify-center gap-4 mt-2">
-            <Link to="#" className="hover:text-[#63b3ed] transition-colors duration-200 text-xs">Privacy Policy</Link>
-            <Link to="#" className="hover:text-[#63b3ed] transition-colors duration-200 text-xs">Terms of Service</Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Hero Section with Slogan */}
+          <div className="text-center mb-16 animate-fade-up">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Transforming life through excellence<br />
+              in education and research.
+            </h2>
+            <Button asChild size="lg" className="bg-[#3182ce] hover:bg-[#2c5282] text-white rounded-md">
+              <Link to="/admissions" className="inline-flex items-center">
+                Admissions
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </Link>
+            </Button>
+          </div>
+        
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            {/* College Info */}
+            <div className="space-y-4 animate-fade-in" style={{ animationDelay: '100ms' }}>
+              <h3 className="text-xl font-bold mb-4">DNR Polytechnic</h3>
+              <p className="text-gray-300">Providing quality technical education since 1985</p>
+              <div className="flex items-center gap-2 text-gray-300">
+                <MapPin className="h-4 w-4 text-[#63b3ed]" />
+                <span>123 Education Street, Engineering District, 500001</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-300">
+                <Phone className="h-4 w-4 text-[#63b3ed]" />
+                <span>+91 9876543210</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-300">
+                <Mail className="h-4 w-4 text-[#63b3ed]" />
+                <span>info@dnrpoly.edu</span>
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div className="space-y-4 animate-fade-in" style={{ animationDelay: '200ms' }}>
+              <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+              <ul className="space-y-2">
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/about">About Us</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/courses">Courses</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/faculty">Faculty</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/gallery">Gallery</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/academic-calendar">Academic Calendar</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Student Resources */}
+            <div className="space-y-4 animate-fade-in" style={{ animationDelay: '300ms' }}>
+              <h3 className="text-xl font-bold mb-4">Student Resources</h3>
+              <ul className="space-y-2">
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/resources">Learning Resources</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/notice-board">Notice Board</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/admissions">Admissions</Link>
+                </li>
+                <li className="hover:text-[#63b3ed] transition-colors duration-200">
+                  <Link to="/parent-portal">Parent Portal</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Connect with Us */}
+            <div className="space-y-4 animate-fade-in" style={{ animationDelay: '400ms' }}>
+              <h3 className="text-xl font-bold mb-4">Connect with Us</h3>
+              <div className="flex gap-4">
+                <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
+                  <Facebook className="h-5 w-5" />
+                </a>
+                <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
+                  <Twitter className="h-5 w-5" />
+                </a>
+                <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a href="#" className="h-10 w-10 flex items-center justify-center rounded-full bg-[#2d3748] text-white hover:bg-[#63b3ed] transition-colors duration-300">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </div>
+              <div className="mt-6">
+                <h4 className="text-sm font-semibold mb-2">Subscribe to Newsletter</h4>
+                <div className="flex">
+                  <input 
+                    type="email" 
+                    placeholder="Your email" 
+                    className="px-4 py-2 border border-[#4a5568] bg-[#2d3748] rounded-l-md focus:outline-none focus:ring-1 focus:ring-[#63b3ed] text-white w-full"
+                  />
+                  <button className="bg-[#3182ce] hover:bg-[#2c5282] text-white px-4 py-2 rounded-r-md transition-colors duration-300">
+                    Subscribe
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="text-center text-gray-300 text-sm">
+            <p>© {currentYear} DNR Polytechnic. All rights reserved.</p>
+            <div className="flex justify-center gap-6 mt-4">
+              <Link to="#" className="hover:text-[#63b3ed] transition-colors duration-200">Privacy Policy</Link>
+              <Link to="#" className="hover:text-[#63b3ed] transition-colors duration-200">Terms of Service</Link>
+              <Link to="#" className="hover:text-[#63b3ed] transition-colors duration-200">Cookie Policy</Link>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 
