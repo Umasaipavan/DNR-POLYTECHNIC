@@ -1,0 +1,18 @@
+
+Since App.tsx is read-only, please manually add these routes to your application:
+
+Add the following routes to your Router in App.tsx:
+
+<Route path="/campus-life" element={<CampusLife />} />
+<Route path="/facilities" element={<Facilities />} />
+<Route path="/hostel" element={<Hostel />} />
+<Route path="/activities" element={<Activities />} />
+<Route path="/contact" element={<Contact />} />
+<Route path="/student-portal" element={<StudentPortal />} />
+
+And create stubs for Contact and StudentPortal:
+
+1. Create a Contact.tsx file in src/pages with basic structure
+2. Create a StudentPortal.tsx file in src/pages with basic structure
+
+These routes align with the new navbar structure.

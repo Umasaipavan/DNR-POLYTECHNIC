@@ -1,57 +1,131 @@
 
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
 
+// New grouped navigation items with dropdowns
 const navItems = [
   { name: 'Home', path: '/' },
-  { name: 'About', path: '/about' },
-  { name: 'Admissions', path: '/admissions' },
-  { name: 'Courses', path: '/courses' },
-  { name: 'Departments', path: '/departments' },
+  { 
+    name: 'About',
+    path: '/about',
+    dropdown: true,
+    items: [
+      { name: 'About Us', path: '/about' },
+      { name: 'Achievements', path: '/achievements' }
+    ]
+  },
+  { 
+    name: 'Academics',
+    path: '/academics',
+    dropdown: true,
+    items: [
+      { name: 'Courses', path: '/courses' },
+      { name: 'Departments', path: '/departments' },
+      { name: 'Academic Calendar', path: '/academic-calendar' }
+    ]
+  },
+  { 
+    name: 'Admissions',
+    path: '/admissions',
+    dropdown: true,
+    items: [
+      { name: 'Admissions', path: '/admissions' },
+      { name: 'Resources', path: '/resources' }
+    ]
+  },
+  { 
+    name: 'Campus Life',
+    path: '/campus-life',
+    dropdown: true,
+    items: [
+      { name: 'Facilities', path: '/facilities' },
+      { name: 'Hostel', path: '/hostel' },
+      { name: 'Activities', path: '/activities' },
+      { name: 'Gallery', path: '/gallery' }
+    ]
+  },
   { name: 'Faculty', path: '/faculty' },
-  { name: 'Academic Calendar', path: '/academic-calendar' }, // New item
-  { name: 'Gallery', path: '/gallery' },
-  { name: 'Notice Board', path: '/notice-board' },
-  { name: 'Campus Tour', path: '/campus-tour' },
-  { name: 'FAQ', path: '/faq' },
-  { name: 'Achievements', path: '/achievements' },
-  { name: 'Resources', path: '/resources' },
-  { name: 'Faculty Recruitment', path: '/faculty-recruitment' },
-  { name: 'Parent Portal', path: '/parent-portal' },
-  { name: 'Social Media', path: '/social-media' },
-  { name: 'Newsletter', path: '/newsletter' },
+  { name: 'Contact', path: '/contact' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-
+  
   return (
-    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-200">
+    <nav className="fixed top-0 w-full bg-white z-50 border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="text-primary font-bold text-xl transition-all duration-300 hover:scale-105">
+            <Link to="/" className="flex items-center gap-2 text-primary font-bold text-xl transition-all duration-300 hover:scale-105">
+              <svg viewBox="0 0 24 24" className="h-6 w-6 fill-primary" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L0 9L12 16L22 10.1667V17.5H24V9L12 2ZM3.99998 13.4946V17.4981C3.99998 17.4981 7.99994 21.5 12 21.5C16 21.5 20 17.4981 20 17.4981V13.4946L12 18.0001L3.99998 13.4946Z" />
+              </svg>
               DNR Polytechnic
             </Link>
           </div>
           
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={cn(
-                  "text-gray-700 hover:text-primary transition-colors duration-200 hover:scale-105",
-                  location.pathname === item.path && "text-primary font-medium"
-                )}
-              >
-                {item.name}
-              </Link>
-            ))}
+          {/* Desktop Navigation - Using Navigation Menu for dropdowns */}
+          <div className="hidden md:flex items-center space-x-1">
+            <NavigationMenu>
+              <NavigationMenuList className="gap-1">
+                {navItems.map((item) => (
+                  item.dropdown ? (
+                    <NavigationMenuItem key={item.name}>
+                      <NavigationMenuTrigger className={cn(
+                        "text-gray-700 hover:text-primary",
+                        location.pathname === item.path && "text-primary font-medium"
+                      )}>
+                        {item.name}
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <div className="w-[200px] p-2">
+                          {item.items.map((subItem) => (
+                            <Link 
+                              key={subItem.name} 
+                              to={subItem.path}
+                              className="block py-2 px-3 hover:bg-gray-100 rounded-md text-sm"
+                            >
+                              {subItem.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  ) : (
+                    <NavigationMenuItem key={item.name}>
+                      <Link
+                        to={item.path}
+                        className={cn(
+                          "flex h-10 items-center px-4 text-gray-700 hover:text-primary",
+                          location.pathname === item.path && "text-primary font-medium"
+                        )}
+                      >
+                        {item.name}
+                      </Link>
+                    </NavigationMenuItem>
+                  )
+                ))}
+                <NavigationMenuItem>
+                  <Link 
+                    to="/student-portal" 
+                    className="bg-blue-500 text-white hover:bg-blue-600 px-4 py-2 rounded-md flex items-center gap-1"
+                  >
+                    Student Portal <span>→</span>
+                  </Link>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
           </div>
 
           {/* Mobile Navigation Button */}
@@ -75,20 +149,51 @@ export default function Navbar() {
       >
         <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200">
           {navItems.map((item) => (
-            <Link
-              key={item.name}
-              to={item.path}
-              className={cn(
-                "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
-                location.pathname === item.path
-                  ? "bg-primary/10 text-primary font-medium"
-                  : "text-gray-700 hover:text-primary hover:bg-gray-50"
+            <div key={item.name} className="py-1">
+              {item.dropdown ? (
+                <div className="space-y-1">
+                  <div className="font-medium px-3 py-2 text-gray-800">{item.name}</div>
+                  <div className="pl-4 space-y-1">
+                    {item.items.map((subItem) => (
+                      <Link
+                        key={subItem.name}
+                        to={subItem.path}
+                        className={cn(
+                          "block px-3 py-2 rounded-md text-sm transition-colors",
+                          location.pathname === subItem.path
+                            ? "bg-primary/10 text-primary font-medium"
+                            : "text-gray-700 hover:text-primary hover:bg-gray-50"
+                        )}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {subItem.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  to={item.path}
+                  className={cn(
+                    "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
+                    location.pathname === item.path
+                      ? "bg-primary/10 text-primary font-medium"
+                      : "text-gray-700 hover:text-primary hover:bg-gray-50"
+                  )}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </Link>
               )}
-              onClick={() => setIsOpen(false)}
-            >
-              {item.name}
-            </Link>
+            </div>
           ))}
+          <Link
+            to="/student-portal"
+            className="block px-3 py-2 mt-2 bg-blue-500 text-white rounded-md text-center"
+            onClick={() => setIsOpen(false)}
+          >
+            Student Portal →
+          </Link>
         </div>
       </div>
     </nav>
