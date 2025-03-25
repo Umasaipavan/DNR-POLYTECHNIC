@@ -2,7 +2,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
-import { Separator } from './ui/separator';
 import { Button } from './ui/button';
 
 const Footer = () => {
@@ -17,8 +16,17 @@ const Footer = () => {
         </svg>
       </div>
       
-      <footer className="bg-[#1a365d] text-white pt-16 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="bg-[#1a365d] text-white pt-16 pb-8 relative">
+        {/* Background Image with Transparency */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-1.jpg" 
+            alt="DNR Polytechnic" 
+            className="w-full h-full object-cover opacity-15"
+          />
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Hero Section with Slogan */}
           <div className="text-center mb-16 animate-fade-up">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -125,8 +133,6 @@ const Footer = () => {
               </div>
             </div>
           </div>
-
-          <Separator className="my-8 bg-[#4a5568]" />
           
           <div className="text-center text-gray-300 text-sm">
             <p>© {currentYear} DNR Polytechnic. All rights reserved.</p>

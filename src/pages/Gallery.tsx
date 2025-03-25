@@ -1,6 +1,7 @@
 
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
+import Footer from '@/components/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Camera, Users, Trophy, BookOpen, Laptop, Wrench, Building, LucideIcon } from 'lucide-react';
 
@@ -26,51 +27,51 @@ const galleryData: GalleryCategory[] = [
     images: [
       {
         id: 1,
-        src: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop",
-        alt: "Main Building",
+        src: "https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-1.jpg",
+        alt: "DNR Polytechnic Main Building",
         caption: "The main academic block housing classrooms and administrative offices"
       },
       {
         id: 2,
-        src: "https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=1000&auto=format&fit=crop",
-        alt: "College Library",
-        caption: "Our well-stocked library with over 50,000 books and digital resources"
+        src: "https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-2.jpg",
+        alt: "DNR Polytechnic Campus View",
+        caption: "Panoramic view of our beautiful campus"
       },
       {
         id: 3,
-        src: "https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1000&auto=format&fit=crop",
-        alt: "College Auditorium",
-        caption: "500-seater auditorium for events, seminars and cultural activities"
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_5617-01.jpg",
+        alt: "Campus Building",
+        caption: "Modern campus building with state-of-the-art facilities"
       },
       {
         id: 4,
-        src: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?q=80&w=1000&auto=format&fit=crop",
-        alt: "Campus Gardens",
-        caption: "Lush green spaces providing a serene learning environment"
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_5642-01.jpg",
+        alt: "Campus Facilities",
+        caption: "Well-maintained campus facilities for students"
       },
       {
         id: 5,
-        src: "https://images.unsplash.com/photo-1606788075819-9574a6edfab3?q=80&w=1000&auto=format&fit=crop",
-        alt: "College Cafeteria",
-        caption: "Modern cafeteria serving nutritious meals at affordable prices"
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/open_air_auditorium.jpg",
+        alt: "Open Air Auditorium",
+        caption: "Open air auditorium for events and gatherings"
       },
       {
         id: 6,
-        src: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?q=80&w=1000&auto=format&fit=crop",
-        alt: "Sports Field",
-        caption: "Outdoor sports facilities for cricket, football and athletics"
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/inside_view.jpg",
+        alt: "Inside View",
+        caption: "Interior view of our modern buildings"
       },
       {
         id: 7,
-        src: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?q=80&w=1000&auto=format&fit=crop",
-        alt: "Administrative Building",
-        caption: "Modern administrative offices with student support services"
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/II_floor_side_view.jpg",
+        alt: "Second Floor Side View",
+        caption: "Side view of the second floor corridors"
       },
       {
         id: 8,
-        src: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1000&auto=format&fit=crop",
-        alt: "College Entrance",
-        caption: "The welcoming entrance to our prestigious campus"
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/III_floor_Inside_view-768x512.jpg",
+        alt: "Third Floor Inside View",
+        caption: "Inside view of the third floor"
       }
     ]
   },
@@ -81,43 +82,43 @@ const galleryData: GalleryCategory[] = [
     images: [
       {
         id: 1,
-        src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1620_01-768x420.jpg",
         alt: "Computer Laboratory",
-        caption: "Advanced computer lab with 60 workstations and latest software"
+        caption: "Advanced computer lab with latest software"
       },
       {
         id: 2,
-        src: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1616_01-768x363.jpg",
         alt: "Electronics Laboratory",
         caption: "Well-equipped electronics lab for circuit design and testing"
       },
       {
         id: 3,
-        src: "https://images.unsplash.com/photo-1532094349884-543019a69b2f?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1574-768x512.jpg",
         alt: "Physics Laboratory",
         caption: "Physics lab with modern equipment for practical experiments"
       },
       {
         id: 4,
-        src: "https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1579-768x512.jpg",
         alt: "Chemistry Laboratory",
         caption: "Chemistry lab equipped with safety features and apparatus"
       },
       {
         id: 5,
-        src: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1563-768x512.jpg",
         alt: "Mechanical Workshop",
         caption: "Mechanical engineering workshop with various tools and machines"
       },
       {
         id: 6,
-        src: "https://images.unsplash.com/photo-1613859343966-01dba4793244?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1621_01-768x378.jpg",
         alt: "Robotics Lab",
         caption: "State-of-the-art robotics laboratory with advanced equipment"
       },
       {
         id: 7,
-        src: "https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1000&auto=format&fit=crop",
+        src: "https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_1624_01-768x512.jpg",
         alt: "Civil Engineering Lab",
         caption: "Civil engineering laboratory for material testing and analysis"
       }
@@ -333,6 +334,7 @@ const Gallery = () => {
           ))}
         </Tabs>
       </div>
+      <Footer />
     </div>
   );
 };
