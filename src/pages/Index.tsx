@@ -65,35 +65,31 @@ const Index = () => {
     <>
       <Navbar />
       
-      {/* Hero Section with 3D animation */}
+      {/* Hero Section without 3D animation */}
       <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="text-center md:text-left">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 animate-fade-up">
-                Welcome to DNR Polytechnic
-              </h1>
-              <p className="text-lg md:text-xl text-gray-600 mb-8 animate-fade-up" style={{ animationDelay: '200ms' }}>
-                Empowering students with knowledge and skills for a successful career in technology and engineering
-              </p>
-              <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-12 animate-fade-up" style={{ animationDelay: '400ms' }}>
-                <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-                  <Link to="/admissions">Apply Now</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
-                  <Link to="/campus-tour">Virtual Tour</Link>
-                </Button>
-              </div>
+          <div className="text-center">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 animate-fade-up">
+              Welcome to DNR Polytechnic
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: '200ms' }}>
+              Empowering students with knowledge and skills for a successful career in technology and engineering
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 mb-12 animate-fade-up" style={{ animationDelay: '400ms' }}>
+              <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
+                <Link to="/admissions">Apply Now</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
+                <Link to="/campus-tour">Virtual Tour</Link>
+              </Button>
             </div>
-            <div className="h-[400px] md:h-[500px] rounded-lg overflow-hidden shadow-xl">
-              <iframe 
-                src='https://my.spline.design/lostorbinthemountains-da6512a481efa49e20e7aeec9b653edd/' 
-                frameBorder='0' 
-                width='100%' 
-                height='100%'
-                title="3D Campus Animation"
-                className="w-full h-full"
-              ></iframe>
+            
+            <div className="mt-8">
+              <img 
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                alt="Campus View" 
+                className="w-full h-auto rounded-lg shadow-xl" 
+              />
             </div>
           </div>
         </div>

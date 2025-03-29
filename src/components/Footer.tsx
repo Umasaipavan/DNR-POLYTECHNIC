@@ -17,13 +17,17 @@ const Footer = () => {
       </div>
       
       <footer className="bg-[#1a365d] text-white pt-12 pb-6 relative">
-        {/* Background Image with Transparency */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://dnrcet.org/web/wp-content/uploads/2018/12/DNRCET-1.jpg" 
-            alt="DNR Polytechnic" 
-            className="w-full h-full object-cover opacity-15"
-          />
+        {/* 3D Animation Background */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <iframe 
+            src='https://my.spline.design/lostorbinthemountains-da6512a481efa49e20e7aeec9b653edd/' 
+            frameBorder='0' 
+            width='100%' 
+            height='100%'
+            title="3D Background"
+            className="w-full h-full scale-125 opacity-15"
+            style={{ pointerEvents: 'none' }}
+          ></iframe>
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
