@@ -75,7 +75,7 @@ export default function Navbar() {
             </Link>
           </div>
           
-          {/* Desktop Navigation - Using Navigation Menu for dropdowns */}
+          {/* Desktop Navigation - Improved dropdown styling */}
           <div className="hidden md:flex items-center space-x-1">
             <NavigationMenu>
               <NavigationMenuList className="gap-1">
@@ -83,18 +83,24 @@ export default function Navbar() {
                   item.dropdown ? (
                     <NavigationMenuItem key={item.name}>
                       <NavigationMenuTrigger className={cn(
-                        "text-gray-700 hover:text-primary",
-                        location.pathname === item.path && "text-primary font-medium"
+                        "text-gray-700 hover:text-primary font-medium",
+                        location.pathname === item.path && "text-primary font-semibold"
                       )}>
                         {item.name}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
-                        <div className="w-[200px] p-2">
+                        <div className="w-[220px] p-3 bg-white shadow-lg rounded-md">
                           {item.items.map((subItem) => (
                             <Link 
                               key={subItem.name} 
                               to={subItem.path}
-                              className="block py-2 px-3 hover:bg-gray-100 rounded-md text-sm"
+                              className={cn(
+                                "block py-2 px-3 rounded-md text-sm transition-colors duration-200",
+                                location.pathname === subItem.path 
+                                  ? "bg-primary/10 text-primary font-medium" 
+                                  : "text-gray-700 hover:bg-gray-100 hover:text-primary"
+                              )}
+                              onClick={() => setIsOpen(false)}
                             >
                               {subItem.name}
                             </Link>
@@ -107,8 +113,8 @@ export default function Navbar() {
                       <Link
                         to={item.path}
                         className={cn(
-                          "flex h-10 items-center px-4 text-gray-700 hover:text-primary",
-                          location.pathname === item.path && "text-primary font-medium"
+                          "flex h-10 items-center px-4 text-gray-700 hover:text-primary font-medium",
+                          location.pathname === item.path && "text-primary font-semibold"
                         )}
                       >
                         {item.name}
@@ -119,7 +125,7 @@ export default function Navbar() {
                 <NavigationMenuItem>
                   <Link 
                     to="/student-portal" 
-                    className="bg-blue-500 text-white hover:bg-blue-600 px-4 py-2 rounded-md flex items-center gap-1"
+                    className="bg-blue-500 text-white hover:bg-blue-600 px-4 py-2 rounded-md flex items-center gap-1 font-medium transition-colors duration-200"
                   >
                     Student Portal <span>→</span>
                   </Link>
@@ -140,20 +146,20 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
+      {/* Mobile Navigation Menu with improved styling */}
       <div
         className={cn(
           "md:hidden transition-all duration-300 ease-in-out",
           isOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 invisible"
         )}
       >
-        <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200">
+        <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200 shadow-md">
           {navItems.map((item) => (
             <div key={item.name} className="py-1">
               {item.dropdown ? (
                 <div className="space-y-1">
-                  <div className="font-medium px-3 py-2 text-gray-800">{item.name}</div>
-                  <div className="pl-4 space-y-1">
+                  <div className="font-medium px-3 py-2 text-gray-900">{item.name}</div>
+                  <div className="pl-4 space-y-1 bg-gray-50 rounded-md py-2">
                     {item.items.map((subItem) => (
                       <Link
                         key={subItem.name}
@@ -162,7 +168,7 @@ export default function Navbar() {
                           "block px-3 py-2 rounded-md text-sm transition-colors",
                           location.pathname === subItem.path
                             ? "bg-primary/10 text-primary font-medium"
-                            : "text-gray-700 hover:text-primary hover:bg-gray-50"
+                            : "text-gray-700 hover:text-primary hover:bg-gray-100"
                         )}
                         onClick={() => setIsOpen(false)}
                       >
@@ -189,7 +195,7 @@ export default function Navbar() {
           ))}
           <Link
             to="/student-portal"
-            className="block px-3 py-2 mt-2 bg-blue-500 text-white rounded-md text-center"
+            className="block px-3 py-2 mt-2 bg-blue-500 text-white rounded-md text-center font-medium"
             onClick={() => setIsOpen(false)}
           >
             Student Portal →
