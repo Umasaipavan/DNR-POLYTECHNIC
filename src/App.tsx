@@ -22,6 +22,12 @@ import Admissions from "./pages/Admissions";
 import Gallery from "./pages/Gallery";
 import Faculty from "./pages/Faculty";
 import AcademicCalendar from "./pages/AcademicCalendar";
+import CampusLife from "./pages/CampusLife";
+import Facilities from "./pages/Facilities";
+import Hostel from "./pages/Hostel";
+import Activities from "./pages/Activities";
+import Contact from "./pages/Contact";
+import StudentPortal from "./pages/StudentPortal";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +54,12 @@ const App = () => (
           <Route path="/newsletter" element={<Newsletter />} />
           <Route path="/faculty" element={<Faculty />} />
           <Route path="/academic-calendar" element={<AcademicCalendar />} />
+          <Route path="/campus-life" element={<CampusLife />} />
+          <Route path="/facilities" element={<Facilities />} />
+          <Route path="/hostel" element={<Hostel />} />
+          <Route path="/activities" element={<Activities />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/student-portal" element={<StudentPortal />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
