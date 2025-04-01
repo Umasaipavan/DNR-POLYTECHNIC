@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   BookOpen, 
@@ -61,35 +61,60 @@ const stats = [
 ];
 
 const Index = () => {
+  // Add page entrance animation effect
+  useEffect(() => {
+    // Add a class to the body when the page loads
+    document.body.classList.add('page-entered');
+    
+    return () => {
+      // Remove the class when the component unmounts
+      document.body.classList.remove('page-entered');
+    };
+  }, []);
+  
   return (
-    <>
+    <div className="page-transition-wrapper">
       <Navbar />
       
-      {/* Hero Section without 3D animation */}
-      <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 animate-fade-up">
-              Welcome to DNR Polytechnic
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: '200ms' }}>
-              Empowering students with knowledge and skills for a successful career in technology and engineering
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 mb-12 animate-fade-up" style={{ animationDelay: '400ms' }}>
-              <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-                <Link to="/admissions">Apply Now</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
-                <Link to="/campus-tour">Virtual Tour</Link>
-              </Button>
+      {/* Hero Section with Grid Pattern Background */}
+      <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden">
+        {/* Grid Pattern Background */}
+        <div className="absolute inset-0 z-0 opacity-20">
+          <div className="grid-pattern"></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left animate-slide-in-left" style={{ animationDelay: '200ms' }}>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6">
+                Welcome to DNR Polytechnic
+              </h1>
+              <p className="text-lg md:text-xl text-gray-600 mb-8">
+                Empowering students with knowledge and skills for a successful career in technology and engineering
+              </p>
+              <div className="flex flex-wrap gap-4 mb-12">
+                <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105 shadow-lg">
+                  <Link to="/admissions">Apply Now</Link>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
+                  <Link to="/campus-tour">Virtual Tour</Link>
+                </Button>
+              </div>
             </div>
             
-            <div className="mt-8">
-              <img 
-                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                alt="Campus View" 
-                className="w-full h-auto rounded-lg shadow-xl" 
-              />
+            <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                <img 
+                  src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                  alt="Campus View" 
+                  className="w-full h-auto rounded-lg" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                <div className="absolute bottom-4 left-4 text-white">
+                  <p className="text-xl font-bold">Discover Our Campus</p>
+                  <p className="text-sm">State-of-the-art facilities for quality education</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -101,7 +126,7 @@ const Index = () => {
           <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Explore DNR Polytechnic</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredLinks.map((item, index) => (
-              <Card key={item.title} className="border-2 border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 opacity-0 animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
+              <Card key={item.title} className="border-2 border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
                 <CardHeader className="pb-2">
                   <div className="mb-2">{item.icon}</div>
                   <CardTitle>{item.title}</CardTitle>
@@ -141,7 +166,7 @@ const Index = () => {
       </section>
       
       <Footer />
-    </>
+    </div>
   );
 };
 

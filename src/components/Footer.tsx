@@ -16,7 +16,7 @@ const Footer = () => {
         </svg>
       </div>
       
-      <footer className="bg-transparent text-white pt-12 pb-6 relative">
+      <footer className="text-white pt-12 pb-6 relative backdrop-blur-md bg-gradient-to-t from-slate-900/80 to-slate-900/30">
         {/* 3D Animation Background */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <iframe 
