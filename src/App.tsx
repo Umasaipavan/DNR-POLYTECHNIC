@@ -27,7 +27,6 @@ import Facilities from "./pages/Facilities";
 import Hostel from "./pages/Hostel";
 import Activities from "./pages/Activities";
 import Contact from "./pages/Contact";
-import StudentPortal from "./pages/StudentPortal";
 
 const queryClient = new QueryClient();
 
@@ -59,7 +58,6 @@ const App = () => (
           <Route path="/hostel" element={<Hostel />} />
           <Route path="/activities" element={<Activities />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/student-portal" element={<StudentPortal />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

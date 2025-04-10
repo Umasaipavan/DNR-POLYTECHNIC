@@ -1,18 +1,9 @@
 
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Bell, Search, User } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
 
 // New grouped navigation items with dropdowns
 const navItems = [
@@ -63,6 +54,7 @@ const navItems = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
   
   // Handle navbar background change on scroll
@@ -79,87 +71,83 @@ export default function Navbar() {
       document.removeEventListener('scroll', handleScroll);
     };
   }, [scrolled]);
+
+  const toggleDropdown = (dropdownName: string) => {
+    setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName);
+  };
   
   return (
     <nav className={cn(
       "fixed top-0 w-full z-50 transition-all duration-300",
       scrolled 
-        ? "bg-white/90 backdrop-blur-md shadow-md" 
+        ? "bg-white/95 backdrop-blur-md shadow-md" 
         : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="flex items-center gap-2 font-bold text-xl transition-all duration-300 hover:scale-105">
-              <div className="bg-blue-600 text-white h-9 w-9 rounded-lg flex items-center justify-center font-bold">
-                DNR
-              </div>
-              <span className={cn(
-                "transition-colors duration-300",
-                scrolled ? "text-gray-900" : "text-gray-800"
-              )}>
-                Polytechnic
-              </span>
+            <Link to="/" className="flex items-center gap-2 transition-all duration-300 hover:scale-105">
+              <img 
+                src="/lovable-uploads/d0fce339-752b-4d67-ab0a-8d6c24463025.png" 
+                alt="DNR Polytechnic Logo" 
+                className="h-12 w-auto" 
+              />
             </Link>
           </div>
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-1">
-            <NavigationMenu>
-              <NavigationMenuList className="gap-1">
-                {navItems.map((item) => (
-                  item.dropdown ? (
-                    <NavigationMenuItem key={item.name}>
-                      <NavigationMenuTrigger className={cn(
-                        "text-gray-700 hover:text-blue-600 font-medium transition-colors",
-                        location.pathname === item.path && "text-blue-600 font-semibold"
-                      )}>
-                        {item.name}
-                      </NavigationMenuTrigger>
-                      <NavigationMenuContent>
-                        <div className="w-[220px] p-2 bg-white shadow-lg rounded-lg border border-gray-100">
-                          {item.items.map((subItem) => (
-                            <Link 
-                              key={subItem.name} 
+            <div className="flex items-center gap-3">
+              {navItems.map((item) => (
+                item.dropdown ? (
+                  <div key={item.name} className="relative group">
+                    <button 
+                      onClick={() => toggleDropdown(item.name)}
+                      className={cn(
+                        "flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                        location.pathname === item.path 
+                          ? "text-white bg-blue-700 hover:bg-blue-800" 
+                          : "text-gray-700 hover:text-white hover:bg-blue-700"
+                      )}
+                    >
+                      {item.name}
+                      <ChevronDown className="ml-1 h-4 w-4" />
+                    </button>
+                    <div className="absolute left-0 mt-1 w-48 origin-top-left z-10 bg-white divide-y divide-gray-100 rounded-lg shadow-sm invisible group-hover:visible transition-all opacity-0 group-hover:opacity-100 duration-200">
+                      <ul className="py-2 text-sm text-gray-700">
+                        {item.items.map((subItem) => (
+                          <li key={subItem.name}>
+                            <Link
                               to={subItem.path}
                               className={cn(
-                                "block py-2 px-3 rounded-md text-sm transition-colors duration-200",
-                                location.pathname === subItem.path 
-                                  ? "bg-blue-100 text-blue-700 font-medium" 
-                                  : "text-gray-700 hover:bg-gray-50 hover:text-blue-600"
+                                "block px-4 py-2 hover:bg-gray-100",
+                                location.pathname === subItem.path && "bg-gray-100 font-medium"
                               )}
                               onClick={() => setIsOpen(false)}
                             >
                               {subItem.name}
                             </Link>
-                          ))}
-                        </div>
-                      </NavigationMenuContent>
-                    </NavigationMenuItem>
-                  ) : (
-                    <NavigationMenuItem key={item.name}>
-                      <Link
-                        to={item.path}
-                        className={cn(
-                          "flex h-10 items-center px-4 text-gray-700 hover:text-blue-600 font-medium transition-colors",
-                          location.pathname === item.path && "text-blue-600 font-semibold"
-                        )}
-                      >
-                        {item.name}
-                      </Link>
-                    </NavigationMenuItem>
-                  )
-                ))}
-                <NavigationMenuItem>
-                  <Link 
-                    to="/student-portal" 
-                    className="bg-blue-600 text-white hover:bg-blue-700 px-4 py-2 rounded-lg flex items-center gap-1 font-medium transition-colors duration-200 shadow-md"
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={cn(
+                      "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                      location.pathname === item.path 
+                        ? "text-white bg-blue-700 hover:bg-blue-800" 
+                        : "text-gray-700 hover:text-white hover:bg-blue-700"
+                    )}
                   >
-                    Student Portal <span>→</span>
+                    {item.name}
                   </Link>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
+                )
+              ))}
+            </div>
           </div>
 
           {/* Mobile Navigation Button */}
@@ -189,8 +177,18 @@ export default function Navbar() {
             <div key={item.name} className="py-1">
               {item.dropdown ? (
                 <div className="space-y-1">
-                  <div className="font-medium px-3 py-2 text-gray-900">{item.name}</div>
-                  <div className="pl-4 space-y-1 bg-gray-50 rounded-md py-2">
+                  <button 
+                    onClick={() => toggleDropdown(item.name)}
+                    className="flex items-center justify-between w-full px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md"
+                  >
+                    {item.name}
+                    <ChevronDown className="h-4 w-4" />
+                  </button>
+                  
+                  <div className={cn(
+                    "pl-4 space-y-1 bg-gray-50 rounded-md py-2 transition-all duration-200",
+                    activeDropdown === item.name ? "block" : "hidden"
+                  )}>
                     {item.items.map((subItem) => (
                       <Link
                         key={subItem.name}
@@ -215,7 +213,7 @@ export default function Navbar() {
                     "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
                     location.pathname === item.path
                       ? "bg-blue-100 text-blue-700 font-medium"
-                      : "text-gray-700 hover:text-blue-600 hover:bg-gray-50"
+                      : "text-gray-700 hover:text-blue-600 hover:bg-gray-100"
                   )}
                   onClick={() => setIsOpen(false)}
                 >
@@ -224,13 +222,6 @@ export default function Navbar() {
               )}
             </div>
           ))}
-          <Link
-            to="/student-portal"
-            className="block px-3 py-2 mt-2 bg-blue-600 text-white rounded-md text-center font-medium shadow-md"
-            onClick={() => setIsOpen(false)}
-          >
-            Student Portal →
-          </Link>
         </div>
       </div>
     </nav>

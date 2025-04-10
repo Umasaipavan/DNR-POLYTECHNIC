@@ -61,10 +61,16 @@ const stats = [
 ];
 
 const Index = () => {
-  // Add page entrance animation effect
+  // Enhanced page entrance animation effect
   useEffect(() => {
     // Add a class to the body when the page loads
     document.body.classList.add('page-entered');
+    
+    // Add staggered animations to elements
+    const staggerItems = document.querySelectorAll('.stagger-item');
+    staggerItems.forEach((item, index) => {
+      item.style.animationDelay = `${(index + 1) * 100}ms`;
+    });
     
     return () => {
       // Remove the class when the component unmounts
@@ -76,27 +82,27 @@ const Index = () => {
     <div className="page-transition-wrapper">
       <Navbar />
       
-      {/* Hero Section with Grid Pattern Background */}
-      <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden">
-        {/* Grid Pattern Background */}
-        <div className="absolute inset-0 z-0 opacity-20">
+      {/* Hero Section with Enhanced Grid Pattern Background */}
+      <section className="pt-20 md:pt-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden min-h-[80vh] flex items-center">
+        {/* Enhanced Grid Pattern Background */}
+        <div className="absolute inset-0 z-0 opacity-30">
           <div className="grid-pattern"></div>
         </div>
         
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="max-w-7xl mx-auto relative z-10 w-full py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="text-left animate-slide-in-left" style={{ animationDelay: '200ms' }}>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 leading-tight">
                 Welcome to DNR Polytechnic
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-8">
                 Empowering students with knowledge and skills for a successful career in technology and engineering
               </p>
               <div className="flex flex-wrap gap-4 mb-12">
-                <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105 shadow-lg">
+                <Button asChild size="lg" className="transition-all duration-300 hover:scale-105 shadow-lg bg-blue-700 hover:bg-blue-800">
                   <Link to="/admissions">Apply Now</Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-105">
+                <Button asChild variant="outline" size="lg" className="transition-all duration-300 hover:scale-105 border-blue-700 text-blue-700 hover:bg-blue-50">
                   <Link to="/campus-tour">Virtual Tour</Link>
                 </Button>
               </div>
@@ -120,20 +126,20 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Featured Links */}
+      {/* Featured Links with enhanced animation */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Explore DNR Polytechnic</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredLinks.map((item, index) => (
-              <Card key={item.title} className="border-2 border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
+              <Card key={item.title} className="border-2 border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 stagger-item">
                 <CardHeader className="pb-2">
                   <div className="mb-2">{item.icon}</div>
                   <CardTitle>{item.title}</CardTitle>
                   <CardDescription>{item.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button asChild variant="ghost" className="mt-2 w-full">
+                  <Button asChild variant="ghost" className="mt-2 w-full hover:bg-blue-50 hover:text-blue-700">
                     <Link to={item.link}>Explore {item.title}</Link>
                   </Button>
                 </CardContent>
@@ -143,17 +149,16 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Stats Section */}
+      {/* Stats Section with enhanced animation */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
-                className="text-center animate-fade-up"
-                style={{ animationDelay: `${index * 100}ms` }}
+                className="text-center stagger-item"
               >
-                <p className="text-3xl sm:text-4xl font-bold text-primary">
+                <p className="text-3xl sm:text-4xl font-bold text-blue-700">
                   {stat.value}
                 </p>
                 <p className="mt-2 text-sm sm:text-base text-gray-600">
