@@ -2,19 +2,54 @@
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { GraduationCap, Users, Clock, MapPin, Award, Building } from 'lucide-react';
+import { GraduationCap, Users, Clock, MapPin, Award, Building, Quote } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 page-transition-wrapper">
       <Navbar />
-      <PageHeader 
-        title="About DNR Polytechnic" 
-        description="Established in 1992, building careers through quality technical education"
-      />
+      <div className="pt-16"> {/* Added padding to fix header overlap issue */}
+        <PageHeader 
+          title="About DNR Polytechnic" 
+          description="Established in 1992, building careers through quality technical education"
+        />
+      </div>
       
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <section className="mb-16">
+        {/* Principal's Message Section */}
+        <section className="mb-16 animate-fade-in-up">
+          <h2 className="text-2xl font-bold text-primary mb-6">Principal's Message</h2>
+          <Card className="overflow-hidden">
+            <CardContent className="p-0">
+              <div className="grid md:grid-cols-2 gap-0">
+                <div className="bg-blue-50 p-8 flex flex-col justify-center">
+                  <Quote className="h-10 w-10 text-blue-700 mb-4 opacity-50" />
+                  <blockquote className="text-lg italic text-gray-700 mb-6">
+                    "At DNR Polytechnic, we believe in nurturing not just technical skills but also ethical values and leadership qualities. Our commitment is to provide an educational environment that fosters innovation, critical thinking, and practical application of knowledge."
+                  </blockquote>
+                  <p className="text-gray-600 mb-6">
+                    Our institution stands as a beacon of quality technical education with state-of-the-art infrastructure and experienced faculty. We focus on providing hands-on training and industry exposure to ensure our students are well-prepared for the challenges of the professional world.
+                  </p>
+                  <div className="mt-4">
+                    <p className="font-bold text-gray-800">Dr. R. Venkatesh</p>
+                    <p className="text-gray-600">Principal, DNR Polytechnic</p>
+                  </div>
+                </div>
+                <div className="relative h-full min-h-[300px] md:min-h-full">
+                  <img 
+                    src="/lovable-uploads/54e8c981-cb88-48a9-a2a8-a5ac7a5e8fd7.png" 
+                    alt="Principal" 
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+        
+        <section className="mb-16 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
           <Card>
             <CardContent className="p-6">
               <div className="grid md:grid-cols-2 gap-8">
@@ -42,7 +77,54 @@ const About = () => {
           </Card>
         </section>
         
-        <section className="mb-16">
+        <section className="mb-16 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+          <h2 className="text-2xl font-bold text-primary mb-6">Our Principles</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center text-lg">
+                  <GraduationCap className="h-6 w-6 mr-2 text-primary" />
+                  Excellence in Education
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  We strive for excellence in all our educational programs and activities, maintaining high standards of teaching, research, and service.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center text-lg">
+                  <Award className="h-6 w-6 mr-2 text-primary" />
+                  Ethical Leadership
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  We foster ethical leadership by encouraging integrity, honesty, transparency, and accountability in all our endeavors.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center text-lg">
+                  <Users className="h-6 w-6 mr-2 text-primary" />
+                  Inclusive Environment
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  We promote an inclusive environment that respects diversity, provides equal opportunities, and encourages participation from all sections of society.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+        
+        <section className="mb-16 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
           <h2 className="text-2xl font-bold text-primary mb-6">Key Highlights</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <Card>
@@ -89,7 +171,7 @@ const About = () => {
           </div>
         </section>
         
-        <section className="mb-16">
+        <section className="mb-16 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
           <h2 className="text-2xl font-bold text-primary mb-6">Our History</h2>
           <Card>
             <CardContent className="p-6">
@@ -108,7 +190,7 @@ const About = () => {
           </Card>
         </section>
         
-        <section>
+        <section className="animate-fade-in-up" style={{ animationDelay: '600ms' }}>
           <h2 className="text-2xl font-bold text-primary mb-6">At a Glance</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Card>
