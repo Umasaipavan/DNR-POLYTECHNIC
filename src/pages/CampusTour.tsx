@@ -1,14 +1,13 @@
-
-import { Camera, Map, Image as ImageIcon, Info, Headphones, MousePointer, ChevronRight } from 'lucide-react';
+import { Camera, Map, Image as ImageIcon, Info, Headphones, MousePointer, ChevronRight, Compass, View, BookOpen } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CampusTourViewer from '@/components/CampusTourViewer';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useToast } from '@/components/ui/use-toast';
 
-// Sample campus locations with descriptions
 const campusLocations = [
   {
     id: 1,
@@ -17,11 +16,13 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-academic-building.jpg",
     hotspots: [
-      { id: "info-1", position: { x: 10, y: 20 }, title: "Reception Area", content: "Our welcoming reception desk assists students, parents, and visitors." },
-      { id: "info-2", position: { x: 40, y: 50 }, title: "Main Hallway", content: "The central corridor connecting various departments and facilities." }
+      { id: "info-1", position: { x: 10, y: 20 }, title: "Reception Area", content: "Our welcoming reception desk assists students, parents, and visitors with inquiries and directions.", hasImage: true },
+      { id: "info-2", position: { x: 40, y: 50 }, title: "Main Hallway", content: "The central corridor connecting various departments and facilities, featuring displays of student achievements.", hasImage: true, hasVideo: true },
+      { id: "info-3", position: { x: 70, y: 30 }, title: "Administrative Office", content: "Where students can handle admission procedures, fee payments, and obtain official documents.", hasVideo: true }
     ],
     audioGuide: "audio-academic-building.mp3",
-    icon: ImageIcon
+    icon: ImageIcon,
+    features: ["Wi-Fi Coverage", "Digital Notice Boards", "Elevator Access"]
   },
   {
     id: 2,
@@ -30,24 +31,28 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-cs-labs.jpg",
     hotspots: [
-      { id: "info-3", position: { x: 30, y: 40 }, title: "Programming Lab", content: "Equipped with high-performance computers for coding and software development." },
-      { id: "info-4", position: { x: 60, y: 30 }, title: "Hardware Lab", content: "Dedicated space for computer hardware assembly and troubleshooting." }
+      { id: "info-4", position: { x: 30, y: 40 }, title: "Programming Lab", content: "Equipped with high-performance computers for coding and software development projects.", hasImage: true },
+      { id: "info-5", position: { x: 60, y: 30 }, title: "Hardware Lab", content: "Dedicated space for computer hardware assembly, networking, and troubleshooting exercises.", hasImage: true, hasVideo: true },
+      { id: "info-6", position: { x: 20, y: 70 }, title: "Research Corner", content: "A quiet area where students can work on advanced research projects and collaborate with faculty.", hasVideo: true }
     ],
     audioGuide: "audio-cs-lab.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["High-speed Internet", "Latest Software Tools", "3D Printing Facility"]
   },
   {
     id: 3,
     name: "Mechanical Engineering Workshop",
     description: "Comprehensive workshop with modern machinery for hands-on mechanical engineering training.",
-    imageUrl: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=1000&auto=format&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-mech-workshop.jpg",
     hotspots: [
-      { id: "info-5", position: { x: 20, y: 60 }, title: "Machine Shop", content: "Features various machine tools for metal work and fabrication." },
-      { id: "info-6", position: { x: 50, y: 20 }, title: "CAD/CAM Lab", content: "Computer-aided design and manufacturing laboratory." }
+      { id: "info-7", position: { x: 20, y: 60 }, title: "Machine Shop", content: "Features various machine tools for metal work and fabrication, including lathes and milling machines.", hasImage: true },
+      { id: "info-8", position: { x: 50, y: 20 }, title: "CAD/CAM Lab", content: "Computer-aided design and manufacturing laboratory with industry-standard software and equipment.", hasImage: true, hasVideo: true },
+      { id: "info-9", position: { x: 80, y: 40 }, title: "Material Testing Area", content: "Where students conduct experiments to test the strength and properties of various materials.", hasVideo: true }
     ],
     audioGuide: "audio-mech-workshop.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["CNC Machines", "Hydraulic Systems", "Safety Equipment"]
   },
   {
     id: 4,
@@ -119,11 +124,49 @@ const campusLocations = [
 const CampusTour = () => {
   const [selectedLocation, setSelectedLocation] = useState(campusLocations[0]);
   const [audioEnabled, setAudioEnabled] = useState(false);
+  const [tourMode, setTourMode] = useState<'self' | 'guided'>('self');
+  const [currentGuideStep, setCurrentGuideStep] = useState(0);
+  const { toast } = useToast();
+  
+  useEffect(() => {
+    if (tourMode === 'guided' && audioEnabled) {
+      const interval = setInterval(() => {
+        if (currentGuideStep < campusLocations.length - 1) {
+          setCurrentGuideStep(prev => prev + 1);
+          setSelectedLocation(campusLocations[currentGuideStep + 1]);
+          toast({
+            title: "Tour Guide",
+            description: `Now visiting: ${campusLocations[currentGuideStep + 1].name}`,
+          });
+        } else {
+          setTourMode('self');
+          setCurrentGuideStep(0);
+          toast({
+            title: "Tour Complete",
+            description: "Guided tour has finished. You can now explore at your own pace.",
+          });
+        }
+      }, 60000);
+      
+      return () => clearInterval(interval);
+    }
+  }, [tourMode, audioEnabled, currentGuideStep, toast]);
+  
+  const startGuidedTour = () => {
+    setTourMode('guided');
+    setCurrentGuideStep(0);
+    setSelectedLocation(campusLocations[0]);
+    setAudioEnabled(true);
+    toast({
+      title: "Guided Tour Started",
+      description: "Follow along as our virtual guide shows you around campus.",
+    });
+  };
   
   return (
     <div className="min-h-screen bg-gray-50 page-transition-wrapper">
       <Navbar />
-      <div className="pt-16"> {/* Added padding to fix header overlap issue */}
+      <div className="pt-24">
         <PageHeader 
           title="Interactive Campus Tour" 
           description="Explore our state-of-the-art facilities and vibrant campus life in 360°"
@@ -143,8 +186,19 @@ const CampusTour = () => {
                   <Button
                     key={location.id}
                     variant={selectedLocation.id === location.id ? "default" : "outline"}
-                    className="w-full justify-start text-left h-auto py-3 mb-2"
-                    onClick={() => setSelectedLocation(location)}
+                    className={`w-full justify-start text-left h-auto py-3 mb-2 transition-all ${
+                      selectedLocation.id === location.id ? 'shadow-md' : ''
+                    }`}
+                    onClick={() => {
+                      setSelectedLocation(location);
+                      if (tourMode === 'guided') {
+                        setTourMode('self');
+                        toast({
+                          title: "Tour Mode Changed",
+                          description: "Switched to self-guided exploration.",
+                        });
+                      }
+                    }}
                   >
                     <location.icon className="h-4 w-4 mr-2 flex-shrink-0" />
                     <span className="truncate">{location.name}</span>
@@ -156,20 +210,47 @@ const CampusTour = () => {
               <div className="mt-6">
                 <h3 className="text-xl font-bold text-primary mb-4 flex items-center">
                   <Headphones className="h-5 w-5 mr-2" />
-                  Audio Guide
+                  Tour Options
                 </h3>
-                <div className="flex items-center space-x-2">
-                  <Button 
-                    variant={audioEnabled ? "default" : "outline"}
-                    className="w-full"
-                    onClick={() => setAudioEnabled(!audioEnabled)}
-                  >
-                    {audioEnabled ? "Audio On" : "Audio Off"}
-                  </Button>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-2">
+                    <Button 
+                      variant={audioEnabled ? "default" : "outline"}
+                      className="w-full"
+                      onClick={() => setAudioEnabled(!audioEnabled)}
+                    >
+                      {audioEnabled ? "Audio Guide On" : "Audio Guide Off"}
+                    </Button>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Button 
+                      variant={tourMode === 'guided' ? "default" : "outline"}
+                      className="w-full"
+                      onClick={startGuidedTour}
+                      disabled={tourMode === 'guided'}
+                    >
+                      <BookOpen className="h-4 w-4 mr-2" />
+                      Start Guided Tour
+                    </Button>
+                  </div>
                 </div>
                 <p className="text-xs text-gray-500 mt-2">
                   {audioEnabled ? "Audio guide is enabled. You will hear narration as you explore." : "Click to enable audio narration for your tour."}
                 </p>
+                {tourMode === 'guided' && (
+                  <div className="mt-4 p-3 bg-blue-50 rounded-md border border-blue-100">
+                    <p className="text-sm text-blue-700 font-medium">Guided Tour in Progress</p>
+                    <p className="text-xs text-blue-600 mt-1">
+                      Location {currentGuideStep + 1} of {campusLocations.length}
+                    </p>
+                    <div className="w-full bg-blue-200 h-1.5 rounded-full mt-2">
+                      <div 
+                        className="bg-blue-600 h-1.5 rounded-full"
+                        style={{ width: `${((currentGuideStep + 1) / campusLocations.length) * 100}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
             
@@ -205,6 +286,26 @@ const CampusTour = () => {
                       </div>
                     </div>
                   </div>
+                  
+                  <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                    <h4 className="font-medium text-blue-800 mb-2 flex items-center">
+                      <Compass className="h-4 w-4 mr-2" /> Navigation Tips
+                    </h4>
+                    <ul className="space-y-1 text-sm text-blue-700">
+                      <li className="flex items-start">
+                        <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
+                        Click and drag to look around the 360° panorama
+                      </li>
+                      <li className="flex items-start">
+                        <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
+                        Click on hotspots (blue dots) to get more information
+                      </li>
+                      <li className="flex items-start">
+                        <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
+                        Use zoom controls to get a closer look at details
+                      </li>
+                    </ul>
+                  </div>
                 </TabsContent>
                 
                 <TabsContent value="info">
@@ -214,14 +315,34 @@ const CampusTour = () => {
                     </CardHeader>
                     <CardContent>
                       <p className="mb-4">{selectedLocation.description}</p>
+                      
                       <h4 className="font-semibold mb-2">Key Features:</h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        {selectedLocation.features?.map((feature, index) => (
+                          <div key={index} className="flex items-center bg-gray-50 p-3 rounded-md">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                              <View className="h-4 w-4 text-blue-600" />
+                            </div>
+                            <span>{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                      
+                      <h4 className="font-semibold mb-2">Points of Interest:</h4>
                       <ul className="list-disc list-inside space-y-1 mb-4">
                         {selectedLocation.hotspots.map(hotspot => (
-                          <li key={hotspot.id}>{hotspot.title} - {hotspot.content}</li>
+                          <li key={hotspot.id} className="text-gray-700">
+                            <span className="font-medium">{hotspot.title}</span> - {hotspot.content}
+                          </li>
                         ))}
                       </ul>
-                      <h4 className="font-semibold mb-2">Facilities Available:</h4>
-                      <p>Various state-of-the-art facilities are available in this area to support student learning and development.</p>
+                      
+                      <div className="mt-6 bg-gray-50 p-4 rounded-lg">
+                        <h4 className="font-semibold mb-2">Did You Know?</h4>
+                        <p className="text-gray-700 italic">
+                          This facility was renovated in 2022 to incorporate the latest technology and sustainable design principles, reducing energy consumption by 30%.
+                        </p>
+                      </div>
                     </CardContent>
                   </Card>
                 </TabsContent>
@@ -235,14 +356,26 @@ const CampusTour = () => {
                         className="w-full h-48 object-cover" 
                       />
                     </div>
-                    <div className="rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
-                      <Camera className="h-10 w-10 text-gray-400" />
+                    <div className="rounded-lg overflow-hidden">
+                      <img 
+                        src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop" 
+                        alt="Campus View"
+                        className="w-full h-48 object-cover" 
+                      />
                     </div>
-                    <div className="rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
-                      <Camera className="h-10 w-10 text-gray-400" />
+                    <div className="rounded-lg overflow-hidden">
+                      <img 
+                        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                        alt="Campus Building"
+                        className="w-full h-48 object-cover" 
+                      />
                     </div>
-                    <div className="rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
-                      <Camera className="h-10 w-10 text-gray-400" />
+                    <div className="rounded-lg overflow-hidden">
+                      <img 
+                        src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                        alt="Campus Life"
+                        className="w-full h-48 object-cover" 
+                      />
                     </div>
                   </div>
                 </TabsContent>

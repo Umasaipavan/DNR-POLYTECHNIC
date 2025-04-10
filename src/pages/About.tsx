@@ -1,4 +1,3 @@
-
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +9,7 @@ const About = () => {
   return (
     <div className="min-h-screen bg-gray-50 page-transition-wrapper">
       <Navbar />
-      <div className="pt-16"> {/* Added padding to fix header overlap issue */}
+      <div className="pt-24">
         <PageHeader 
           title="About DNR Polytechnic" 
           description="Established in 1992, building careers through quality technical education"
@@ -18,7 +17,6 @@ const About = () => {
       </div>
       
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        {/* Principal's Message Section */}
         <section className="mb-16 animate-fade-in-up">
           <h2 className="text-2xl font-bold text-primary mb-6">Principal's Message</h2>
           <Card className="overflow-hidden">
@@ -32,6 +30,9 @@ const About = () => {
                   <p className="text-gray-600 mb-6">
                     Our institution stands as a beacon of quality technical education with state-of-the-art infrastructure and experienced faculty. We focus on providing hands-on training and industry exposure to ensure our students are well-prepared for the challenges of the professional world.
                   </p>
+                  <p className="text-gray-600 mb-6">
+                    We believe that education is the foundation of a progressive society, and at DNR Polytechnic, we strive to contribute meaningfully to this noble cause. Our holistic approach to education focuses on developing not just technical expertise but also essential soft skills and ethical values.
+                  </p>
                   <div className="mt-4">
                     <p className="font-bold text-gray-800">Dr. R. Venkatesh</p>
                     <p className="text-gray-600">Principal, DNR Polytechnic</p>
@@ -39,7 +40,7 @@ const About = () => {
                 </div>
                 <div className="relative h-full min-h-[300px] md:min-h-full">
                   <img 
-                    src="/lovable-uploads/54e8c981-cb88-48a9-a2a8-a5ac7a5e8fd7.png" 
+                    src="/lovable-uploads/d0fce339-752b-4d67-ab0a-8d6c24463025.png" 
                     alt="Principal" 
                     className="absolute inset-0 w-full h-full object-cover object-center"
                   />
@@ -68,8 +69,12 @@ const About = () => {
                   </ul>
                 </div>
                 <div className="flex items-center justify-center">
-                  <div className="bg-gray-200 rounded-lg overflow-hidden w-full max-w-md aspect-video flex items-center justify-center">
-                    <Building className="h-24 w-24 text-gray-400" />
+                  <div className="rounded-lg overflow-hidden w-full max-w-md aspect-video">
+                    <img 
+                      src="/lovable-uploads/54e8c981-cb88-48a9-a2a8-a5ac7a5e8fd7.png" 
+                      alt="Campus" 
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 </div>
               </div>

@@ -9,19 +9,8 @@ const Footer = () => {
   
   return (
     <>
-      <footer className="text-white pt-12 pb-6 bg-gradient-to-b from-slate-900 to-blue-900 relative">
-        <div className="absolute inset-0 z-0">
-          <iframe 
-            src='https://my.spline.design/lostorbinthemountains-da6512a481efa49e20e7aeec9b653edd/' 
-            frameBorder='0' 
-            width='100%' 
-            height='100%'
-            title="3D Background"
-            className="w-full h-full scale-125 pointer-events-none"
-          ></iframe>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <footer className="text-white pt-12 pb-6 bg-gradient-to-b from-slate-900 to-blue-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Smaller Hero Section with Slogan */}
           <div className="text-center mb-10 animate-slide-up">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -91,7 +80,7 @@ const Footer = () => {
                   <Link to="/admissions">Admissions</Link>
                 </li>
                 <li className="hover:text-[#63b3ed] transition-colors duration-200">
-                  <Link to="/parent-portal">Parent Portal</Link>
+                  <Link to="/campus-tour">Campus Tour</Link>
                 </li>
               </ul>
             </div>
