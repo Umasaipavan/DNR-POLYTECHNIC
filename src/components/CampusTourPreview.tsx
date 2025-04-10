@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { MousePointer360, Info, ArrowRight } from 'lucide-react';
+import { MousePointer, Info, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 
@@ -74,7 +74,7 @@ const CampusTourPreview = () => {
           {/* Instruction overlay */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="bg-black/40 backdrop-blur-sm rounded-full px-4 py-2 flex items-center space-x-2 text-white">
-              <MousePointer360 className="h-5 w-5" />
+              <MousePointer className="h-5 w-5" />
               <span className="text-sm font-medium">Click the hotspots to explore</span>
             </div>
           </div>

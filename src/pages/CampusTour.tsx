@@ -1,5 +1,5 @@
 
-import { Camera, Map, Image as ImageIcon, Info, Headphones, MousePointer360, ChevronRight } from 'lucide-react';
+import { Camera, Map, Image as ImageIcon, Info, Headphones, MousePointer, ChevronRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -194,7 +194,7 @@ const CampusTour = () => {
                         </div>
                         <div className="flex space-x-2">
                           <Button size="sm" variant="outline">
-                            <MousePointer360 className="h-4 w-4 mr-1" />
+                            <MousePointer className="h-4 w-4 mr-1" />
                             Rotate
                           </Button>
                           <Button size="sm" variant="outline">
@@ -268,7 +268,7 @@ const CampusTour = () => {
                 </p>
                 <div className="grid grid-cols-3 gap-4 mb-6">
                   <div className="bg-blue-50 p-3 rounded text-center">
-                    <MousePointer360 className="h-5 w-5 mx-auto text-blue-700 mb-2" />
+                    <MousePointer className="h-5 w-5 mx-auto text-blue-700 mb-2" />
                     <span className="text-sm font-medium">Pan & Zoom</span>
                   </div>
                   <div className="bg-blue-50 p-3 rounded text-center">

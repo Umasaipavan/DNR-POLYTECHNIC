@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Info, MousePointer360, VolumeX, Volume2 } from 'lucide-react';
+import { Info, MousePointer, VolumeX, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -107,7 +107,7 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
           <div className="absolute bottom-4 left-0 right-0 flex justify-center">
             <div className="bg-black/30 backdrop-blur-sm rounded-full flex items-center p-1">
               <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 rounded-full">
-                <MousePointer360 className="h-4 w-4" />
+                <MousePointer className="h-4 w-4" />
               </Button>
               <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 rounded-full">
                 {audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}

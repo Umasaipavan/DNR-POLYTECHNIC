@@ -10,7 +10,7 @@ import {
   Users,
   Map,
   Headphones,
-  MousePointer360,
+  MousePointer,
   Info
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -184,7 +184,7 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-8 mt-16">
             <div className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-center mb-4">
-                <MousePointer360 className="h-8 w-8 text-blue-600 mr-3" />
+                <MousePointer className="h-8 w-8 text-blue-600 mr-3" />
                 <h3 className="text-xl font-semibold">360° Panoramic Views</h3>
               </div>
               <p className="text-gray-600">
