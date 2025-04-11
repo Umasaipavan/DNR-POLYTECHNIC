@@ -1,6 +1,7 @@
+
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ChevronRight, Search } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { 
@@ -9,8 +10,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import StudentPortal from './StudentPortal';
+import GlobalSearch from './GlobalSearch';
 
 // New grouped navigation items with dropdowns
 const navItems = [
@@ -63,7 +64,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [showSearch, setShowSearch] = useState(false);
   const location = useLocation();
   
   // Handle navbar background change on scroll
@@ -160,32 +160,14 @@ export default function Navbar() {
 
             {/* Search & Student Portal Area */}
             <div className="flex items-center ml-4 space-x-2">
-              {showSearch ? (
-                <div className="flex items-center bg-gray-100 rounded-full px-3 py-1">
-                  <Input 
-                    type="text" 
-                    placeholder="Search..." 
-                    className="border-none bg-transparent text-sm w-40 focus-visible:ring-0 focus-visible:ring-offset-0"
-                  />
-                  <Button variant="ghost" size="icon" onClick={() => setShowSearch(false)}>
-                    <X className="h-4 w-4" />
-                  </Button>
-                </div>
-              ) : (
-                <Button variant="ghost" size="icon" onClick={() => setShowSearch(true)}>
-                  <Search className="h-5 w-5" />
-                </Button>
-              )}
-              
+              <GlobalSearch />
               <StudentPortal />
             </div>
           </div>
 
           {/* Mobile Navigation Button */}
           <div className="md:hidden flex items-center">
-            <Button variant="ghost" size="icon" className="mr-2">
-              <Search className="h-5 w-5" />
-            </Button>
+            <GlobalSearch />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={cn(
@@ -263,4 +245,4 @@ export default function Navbar() {
       </div>
     </nav>
   );
-}
+};

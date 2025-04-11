@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect } from 'react';
-import { Info, MousePointer, VolumeX, Volume2, Compass, ZoomIn, ZoomOut } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Info, MousePointer, VolumeX, Volume2, Compass, ZoomIn, ZoomOut, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useToast } from '@/components/ui/use-toast';
@@ -37,6 +37,8 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
   const [rotation, setRotation] = useState(0);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [compassDirection, setCompassDirection] = useState("N");
+  const [isAutoRotating, setIsAutoRotating] = useState(false);
+  const autoRotateIntervalRef = useRef<number | null>(null);
   const { toast } = useToast();
   
   // Simulate loading of panorama
@@ -45,6 +47,8 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
     setActiveHotspot(null);
     setRotation(0);
     setZoomLevel(1);
+    setIsAutoRotating(false);
+    
     const timer = setTimeout(() => {
       setIsLoading(false);
       if (audioEnabled) {
@@ -57,7 +61,13 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
       }
     }, 1500);
     
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (autoRotateIntervalRef.current) {
+        clearInterval(autoRotateIntervalRef.current);
+        autoRotateIntervalRef.current = null;
+      }
+    };
   }, [location, audioEnabled, toast]);
 
   // Update compass direction based on rotation
@@ -67,6 +77,25 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
     setCompassDirection(directions[index < 0 ? index + 8 : index]);
   }, [rotation]);
 
+  // Handle auto-rotation
+  useEffect(() => {
+    if (isAutoRotating && !isDragging) {
+      autoRotateIntervalRef.current = window.setInterval(() => {
+        setRotation(prev => prev + 0.5);
+      }, 30);
+    } else if (autoRotateIntervalRef.current) {
+      clearInterval(autoRotateIntervalRef.current);
+      autoRotateIntervalRef.current = null;
+    }
+    
+    return () => {
+      if (autoRotateIntervalRef.current) {
+        clearInterval(autoRotateIntervalRef.current);
+        autoRotateIntervalRef.current = null;
+      }
+    };
+  }, [isAutoRotating, isDragging]);
+
   const toggleHotspot = (id: string) => {
     setActiveHotspot(activeHotspot === id ? null : id);
   };
@@ -75,6 +104,9 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
     if (!isLoading) {
       setIsDragging(true);
       setStartX(e.clientX);
+      if (isAutoRotating) {
+        setIsAutoRotating(false);
+      }
     }
   };
 
@@ -100,6 +132,16 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
 
   const handleZoomOut = () => {
     setZoomLevel(prev => Math.max(prev - 0.2, 0.6));
+  };
+  
+  const toggleAutoRotate = () => {
+    setIsAutoRotating(!isAutoRotating);
+  };
+  
+  const resetView = () => {
+    setRotation(0);
+    setZoomLevel(1);
+    setIsAutoRotating(false);
   };
 
   const getCursorStyle = () => {
@@ -184,7 +226,7 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
                   {hotspot.hasVideo && (
                     <div className="mb-3">
                       <Button variant="outline" size="sm" className="w-full">
-                        <Info className="h-3 w-3 mr-2" /> Watch Video Tour
+                        <Play className="h-3 w-3 mr-2" /> Watch Video Tour
                       </Button>
                     </div>
                   )}
@@ -202,6 +244,15 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
           {/* Controls and UI overlays */}
           <div className="absolute bottom-4 left-0 right-0 flex justify-center">
             <div className="bg-black/30 backdrop-blur-sm rounded-full flex items-center p-1 shadow-lg">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className={`text-white hover:bg-white/20 rounded-full ${isAutoRotating ? 'bg-white/20' : ''}`} 
+                onClick={toggleAutoRotate}
+                title={isAutoRotating ? "Stop auto-rotation" : "Start auto-rotation"}
+              >
+                <RotateCcw className={`h-4 w-4 ${isAutoRotating ? 'animate-spin' : ''}`} />
+              </Button>
               <Button 
                 variant="ghost" 
                 size="icon" 
@@ -238,6 +289,15 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
                 title={audioEnabled ? "Mute audio guide" : "Play audio guide"}
               >
                 {audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              </Button>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-white hover:bg-white/20 rounded-full"
+                onClick={resetView}
+                title="Reset view"
+              >
+                <RotateCcw className="h-4 w-4" />
               </Button>
             </div>
           </div>

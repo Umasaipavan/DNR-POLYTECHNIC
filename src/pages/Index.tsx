@@ -14,12 +14,10 @@ import {
   Building,
   Globe,
   Zap,
-  Star,
-  Trophy,
-  BookMarked,
   Laptop,
   Lightbulb,
-  Target
+  Target,
+  PlayCircle
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -27,6 +25,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ApplicationForm from '@/components/ApplicationForm';
+import HeroCarousel from '@/components/HeroCarousel';
+import SEO from '@/components/SEO';
 
 const featuredLinks = [
   {
@@ -123,17 +123,17 @@ const keyAchievements = [
   {
     title: "Industry Excellence Award 2024",
     description: "Recognized for outstanding industry collaboration and placement record",
-    icon: <Trophy className="h-10 w-10 text-yellow-500" />
+    icon: <Award className="h-10 w-10 text-yellow-500" />
   },
   {
     title: "Best Technical Institute",
     description: "Awarded by the State Technical Education Board for three consecutive years",
-    icon: <Star className="h-10 w-10 text-yellow-500" />
+    icon: <Award className="h-10 w-10 text-yellow-500" />
   },
   {
     title: "Research Excellence",
     description: "Over 150 research papers published by our faculty and students in the past year",
-    icon: <BookMarked className="h-10 w-10 text-yellow-500" />
+    icon: <BookOpen className="h-10 w-10 text-yellow-500" />
   },
   {
     title: "Smart Campus Initiative",
@@ -142,53 +142,32 @@ const keyAchievements = [
   }
 ];
 
-// New section: Student success stories
-const successStories = [
+// Hero carousel images
+const carouselImages = [
   {
-    name: "Kiran Reddy",
-    achievement: "Founded a successful startup valued at $5 million after graduation",
-    course: "Computer Engineering",
-    year: "2019",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
+    url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+    alt: "DNR Polytechnic Campus Main Building",
+    title: "Welcome to DNR Polytechnic",
+    description: "Leading Technical Education Since 1985"
   },
   {
-    name: "Meena Patel",
-    achievement: "Received the National Young Innovator Award for her work in renewable energy",
-    course: "Electrical Engineering",
-    year: "2020",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
+    url: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop",
+    alt: "Students in Computer Lab",
+    title: "State-of-the-Art Facilities",
+    description: "Modern labs equipped with the latest technology"
   },
   {
-    name: "Vijay Singh",
-    achievement: "Secured a position at a Fortune 500 company with the highest package in college history",
-    course: "Mechanical Engineering",
-    year: "2021",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
-  }
-];
-
-// New section: Industry partners
-const industryPartners = [
-  {
-    name: "TechSolutions Global",
-    logo: "https://placehold.co/200x100/e2e8f0/475569?text=TechSolutions",
-    description: "Strategic partner for internships and research collaboration"
+    url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+    alt: "Graduation Ceremony",
+    title: "Your Future Starts Here",
+    description: "95% placement rate with top companies"
   },
   {
-    name: "Nexus Innovations",
-    logo: "https://placehold.co/200x100/e2e8f0/475569?text=Nexus",
-    description: "Primary campus recruitment partner"
+    url: "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+    alt: "College Campus",
+    title: "Vibrant Campus Life",
+    description: "Diverse cultural, sports, and technical activities"
   },
-  {
-    name: "FutureTech Inc.",
-    logo: "https://placehold.co/200x100/e2e8f0/475569?text=FutureTech",
-    description: "Joint curriculum development and faculty training"
-  },
-  {
-    name: "GlobalSoft Systems",
-    logo: "https://placehold.co/200x100/e2e8f0/475569?text=GlobalSoft",
-    description: "Scholarship and research funding partner"
-  }
 ];
 
 const Index = () => {
@@ -213,18 +192,14 @@ const Index = () => {
   
   return (
     <div className="page-transition-wrapper">
+      <SEO />
       <Navbar />
       
-      {/* Hero Section with Enhanced Grid Pattern Background */}
-      <section className="pt-24 md:pt-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden min-h-[90vh] flex items-center">
-        {/* Enhanced Grid Pattern Background */}
-        <div className="absolute inset-0 z-0 opacity-30">
-          <div className="grid-pattern"></div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto relative z-10 w-full py-12">
+      {/* Hero Section with Carousel */}
+      <section className="pt-20 bg-gradient-to-b from-blue-50 to-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="text-left animate-slide-in-left" style={{ animationDelay: '200ms' }}>
+            <div className="text-left animate-slide-in-left px-4 sm:px-6 lg:px-8 py-12" style={{ animationDelay: '200ms' }}>
               <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium mb-4">Leading Technical Education Since 1985</span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6 leading-tight">
                 Welcome to DNR Polytechnic
@@ -257,18 +232,79 @@ const Index = () => {
               </div>
             </div>
             
-            <div className="animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+            <div className="animate-fade-in-up h-[500px] px-4 sm:px-6 lg:px-0" style={{ animationDelay: '400ms' }}>
+              <HeroCarousel 
+                images={carouselImages} 
+                autoSlideInterval={5000} 
+                className="rounded-tl-3xl rounded-bl-3xl overflow-hidden shadow-2xl h-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* Featured Video Section */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Discover Our Campus</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Take a virtual tour of our facilities and see why DNR Polytechnic is the perfect place to start your career
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="relative group overflow-hidden rounded-xl shadow-xl">
+              <div className="aspect-w-16 aspect-h-9 bg-gray-200">
                 <img 
-                  src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Campus View" 
-                  className="w-full h-auto rounded-lg" 
+                  src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                  alt="Campus Video Preview" 
+                  className="w-full h-full object-cover brightness-[0.8] group-hover:brightness-[0.7] transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-xl font-bold">Discover Our Campus</p>
-                  <p className="text-sm">State-of-the-art facilities for quality education</p>
+              </div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="bg-white/20 backdrop-blur-sm p-4 rounded-full">
+                  <PlayCircle className="h-16 w-16 text-white drop-shadow-lg transform group-hover:scale-110 transition-transform duration-300" />
                 </div>
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+                <h3 className="text-white text-xl font-bold">Campus Life at DNR Polytechnic</h3>
+                <p className="text-white/80 text-sm">4:32 • Virtual Campus Tour</p>
+              </div>
+            </div>
+            
+            <div className="space-y-6">
+              <h3 className="text-2xl font-bold text-gray-900">Experience Campus Life</h3>
+              <p className="text-gray-600">
+                Our vibrant campus is designed to provide a holistic learning environment. From state-of-the-art laboratories to modern classrooms, our facilities are equipped with the latest technology to ensure students receive the best education possible.
+              </p>
+              <p className="text-gray-600">
+                Beyond academics, we offer various extracurricular activities, sports facilities, and cultural events to ensure students have a well-rounded college experience.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mt-6">
+                <div className="flex items-start space-x-3">
+                  <div className="bg-blue-100 p-2 rounded-full">
+                    <Building className="h-5 w-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Modern Infrastructure</h4>
+                    <p className="text-sm text-gray-500">State-of-the-art facilities</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="bg-green-100 p-2 rounded-full">
+                    <Laptop className="h-5 w-5 text-green-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold">Smart Classrooms</h4>
+                    <p className="text-sm text-gray-500">Interactive learning</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-6">
+                <Button asChild className="w-full sm:w-auto">
+                  <Link to="/campus-tour">Explore Full Campus Tour</Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -330,74 +366,6 @@ const Index = () => {
             
             <div>
               <ApplicationForm />
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      {/* New Section: Student Success Stories */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Student Success Stories</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Our alumni are making significant contributions across various industries
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {successStories.map((story, index) => (
-              <div key={index} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
-                <div className="h-48 overflow-hidden">
-                  <img 
-                    src={story.image} 
-                    alt={story.name} 
-                    className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2 text-gray-900">{story.name}</h3>
-                  <p className="text-sm text-blue-600 mb-3">{story.course}, {story.year}</p>
-                  <p className="text-gray-600 mb-4">{story.achievement}</p>
-                  <Button variant="outline" size="sm" className="w-full">Read Full Story</Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      
-      {/* Principal's Message Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Principal's Message</h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="relative w-full max-w-md mx-auto rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition-transform duration-500">
-                <img 
-                  src="/lovable-uploads/54e8c981-cb88-48a9-a2a8-a5ac7a5e8fd7.png" 
-                  alt="Principal" 
-                  className="w-full h-auto" 
-                />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
-                  <h3 className="text-xl font-bold text-white">Dr. R. Venkatesh</h3>
-                  <p className="text-white text-sm">Principal, DNR Polytechnic</p>
-                </div>
-              </div>
-            </div>
-            <div className="space-y-6">
-              <blockquote className="border-l-4 border-blue-600 pl-4 italic text-lg text-gray-700">
-                "At DNR Polytechnic, we believe in nurturing not just technical skills but also ethical values and leadership qualities. Our commitment is to provide an educational environment that fosters innovation, critical thinking, and practical application of knowledge."
-              </blockquote>
-              <p className="text-gray-600">
-                Our institution stands as a beacon of quality technical education with state-of-the-art infrastructure and experienced faculty. We focus on providing hands-on training and industry exposure to ensure our students are well-prepared for the challenges of the professional world.
-              </p>
-              <p className="text-gray-600">
-                I welcome you to join our vibrant community and embark on a journey of learning and growth. Together, we can build a future where technology and human values go hand in hand to create a better society.
-              </p>
-              <div className="pt-4">
-                <Button variant="outline" className="hover:bg-blue-50">Read Full Message</Button>
-              </div>
             </div>
           </div>
         </div>
@@ -504,24 +472,38 @@ const Index = () => {
         </div>
       </section>
       
-      {/* New Section: Industry Partners */}
+      {/* Principal's Message Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Our Industry Partners</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              We collaborate with leading companies to provide students with industry exposure and opportunities
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {industryPartners.map((partner, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-lg text-center flex flex-col items-center hover:shadow-md transition-shadow">
-                <img src={partner.logo} alt={partner.name} className="h-16 mb-4" />
-                <h3 className="font-semibold text-gray-900 mb-1">{partner.name}</h3>
-                <p className="text-sm text-gray-600">{partner.description}</p>
+          <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Principal's Message</h2>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="relative w-full max-w-md mx-auto rounded-xl overflow-hidden shadow-xl transform hover:scale-[1.02] transition-transform duration-500">
+                <img 
+                  src="/lovable-uploads/54e8c981-cb88-48a9-a2a8-a5ac7a5e8fd7.png" 
+                  alt="Principal" 
+                  className="w-full h-auto" 
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                  <h3 className="text-xl font-bold text-white">Dr. R. Venkatesh</h3>
+                  <p className="text-white text-sm">Principal, DNR Polytechnic</p>
+                </div>
               </div>
-            ))}
+            </div>
+            <div className="space-y-6">
+              <blockquote className="border-l-4 border-blue-600 pl-4 italic text-lg text-gray-700">
+                "At DNR Polytechnic, we believe in nurturing not just technical skills but also ethical values and leadership qualities. Our commitment is to provide an educational environment that fosters innovation, critical thinking, and practical application of knowledge."
+              </blockquote>
+              <p className="text-gray-600">
+                Our institution stands as a beacon of quality technical education with state-of-the-art infrastructure and experienced faculty. We focus on providing hands-on training and industry exposure to ensure our students are well-prepared for the challenges of the professional world.
+              </p>
+              <p className="text-gray-600">
+                I welcome you to join our vibrant community and embark on a journey of learning and growth. Together, we can build a future where technology and human values go hand in hand to create a better society.
+              </p>
+              <div className="pt-4">
+                <Button variant="outline" className="hover:bg-blue-50">Read Full Message</Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
