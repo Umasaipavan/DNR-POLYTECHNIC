@@ -1,9 +1,17 @@
 
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight, Bell, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import StudentPortal from './StudentPortal';
 
 // New grouped navigation items with dropdowns
 const navItems = [
@@ -44,7 +52,8 @@ const navItems = [
       { name: 'Facilities', path: '/facilities' },
       { name: 'Hostel', path: '/hostel' },
       { name: 'Activities', path: '/activities' },
-      { name: 'Gallery', path: '/gallery' }
+      { name: 'Gallery', path: '/gallery' },
+      { name: 'Campus Tour', path: '/campus-tour' }
     ]
   },
   { name: 'Faculty', path: '/faculty' },
@@ -55,6 +64,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [showSearch, setShowSearch] = useState(false);
   const location = useLocation();
   
   // Handle navbar background change on scroll
@@ -81,16 +91,16 @@ export default function Navbar() {
       "fixed top-0 w-full z-50 transition-all duration-300",
       scrolled 
         ? "bg-white/95 backdrop-blur-md shadow-md" 
-        : "bg-transparent"
+        : "bg-white/80 backdrop-blur-sm"
     )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+        <div className="flex justify-between h-20">
           <div className="flex-shrink-0 flex items-center">
             <Link to="/" className="flex items-center gap-2 transition-all duration-300 hover:scale-105">
               <img 
                 src="/lovable-uploads/d0fce339-752b-4d67-ab0a-8d6c24463025.png" 
                 alt="DNR Polytechnic Logo" 
-                className="h-12 w-auto" 
+                className="h-14 w-auto" 
               />
             </Link>
           </div>
@@ -148,10 +158,79 @@ export default function Navbar() {
                 )
               ))}
             </div>
+
+            {/* Search & Notification Area */}
+            <div className="flex items-center ml-4 space-x-2">
+              {showSearch ? (
+                <div className="flex items-center bg-gray-100 rounded-full px-3 py-1">
+                  <Input 
+                    type="text" 
+                    placeholder="Search..." 
+                    className="border-none bg-transparent text-sm w-40 focus-visible:ring-0 focus-visible:ring-offset-0"
+                  />
+                  <Button variant="ghost" size="icon" onClick={() => setShowSearch(false)}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <Button variant="ghost" size="icon" onClick={() => setShowSearch(true)}>
+                  <Search className="h-5 w-5" />
+                </Button>
+              )}
+              
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="relative">
+                    <Bell className="h-5 w-5" />
+                    <span className="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80">
+                  <div className="flex justify-between items-center px-4 py-2 border-b">
+                    <span className="font-semibold">Notifications</span>
+                    <Button variant="ghost" size="sm" className="text-xs">Mark all as read</Button>
+                  </div>
+                  <div className="max-h-80 overflow-y-auto">
+                    <DropdownMenuItem className="p-3 cursor-default">
+                      <div className="flex flex-col gap-1">
+                        <div className="font-medium">New Admission Guidelines Released</div>
+                        <div className="text-xs text-gray-500">2 hours ago</div>
+                      </div>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="p-3 cursor-default">
+                      <div className="flex flex-col gap-1">
+                        <div className="font-medium">Campus Tour Schedule Updated</div>
+                        <div className="text-xs text-gray-500">Yesterday</div>
+                      </div>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="p-3 cursor-default">
+                      <div className="flex flex-col gap-1">
+                        <div className="font-medium">Academic Calendar 2025-26 Published</div>
+                        <div className="text-xs text-gray-500">3 days ago</div>
+                      </div>
+                    </DropdownMenuItem>
+                  </div>
+                  <div className="p-2 border-t text-center">
+                    <Button variant="ghost" size="sm" asChild className="w-full">
+                      <Link to="/notice-board">View All Notifications</Link>
+                    </Button>
+                  </div>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              
+              <StudentPortal />
+            </div>
           </div>
 
           {/* Mobile Navigation Button */}
           <div className="md:hidden flex items-center">
+            <Button variant="ghost" size="icon" className="mr-2">
+              <Search className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="relative mr-2">
+              <Bell className="h-5 w-5" />
+              <span className="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+            </Button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={cn(
@@ -222,6 +301,9 @@ export default function Navbar() {
               )}
             </div>
           ))}
+          <div className="py-2 mt-3 border-t border-gray-100">
+            <StudentPortal />
+          </div>
         </div>
       </div>
     </nav>
