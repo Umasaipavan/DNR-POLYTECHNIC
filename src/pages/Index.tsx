@@ -8,24 +8,25 @@ import {
   Award, 
   Camera,
   Users,
-  Map,
-  Headphones,
-  MousePointer,
-  Info,
   CheckCircle,
   ArrowRight,
   Briefcase,
   Building,
   Globe,
-  Zap
+  Zap,
+  Star,
+  Trophy,
+  BookMarked,
+  Laptop,
+  Lightbulb,
+  Target
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import CampusTourPreview from '@/components/CampusTourPreview';
-import ApplicationForm from '@/components/ApplicationForm';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ApplicationForm from '@/components/ApplicationForm';
 
 const featuredLinks = [
   {
@@ -117,24 +118,76 @@ const testimonials = [
   }
 ];
 
-const upcomingEvents = [
+// New section: Key achievements
+const keyAchievements = [
   {
-    title: "Tech Symposium 2025",
-    date: "April 25, 2025",
-    description: "Annual technical symposium featuring competitions, workshops, and expert talks.",
-    location: "Main Auditorium"
+    title: "Industry Excellence Award 2024",
+    description: "Recognized for outstanding industry collaboration and placement record",
+    icon: <Trophy className="h-10 w-10 text-yellow-500" />
   },
   {
-    title: "Campus Recruitment Drive",
-    date: "May 10-15, 2025",
-    description: "Major companies visiting campus for recruitment of final year students.",
-    location: "Career Development Center"
+    title: "Best Technical Institute",
+    description: "Awarded by the State Technical Education Board for three consecutive years",
+    icon: <Star className="h-10 w-10 text-yellow-500" />
   },
   {
-    title: "Alumni Meetup",
-    date: "June 5, 2025",
-    description: "Connect with alumni and build your professional network.",
-    location: "DNR Campus Grounds"
+    title: "Research Excellence",
+    description: "Over 150 research papers published by our faculty and students in the past year",
+    icon: <BookMarked className="h-10 w-10 text-yellow-500" />
+  },
+  {
+    title: "Smart Campus Initiative",
+    description: "Recognized for implementing cutting-edge smart campus technologies",
+    icon: <Laptop className="h-10 w-10 text-yellow-500" />
+  }
+];
+
+// New section: Student success stories
+const successStories = [
+  {
+    name: "Kiran Reddy",
+    achievement: "Founded a successful startup valued at $5 million after graduation",
+    course: "Computer Engineering",
+    year: "2019",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    name: "Meena Patel",
+    achievement: "Received the National Young Innovator Award for her work in renewable energy",
+    course: "Electrical Engineering",
+    year: "2020",
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    name: "Vijay Singh",
+    achievement: "Secured a position at a Fortune 500 company with the highest package in college history",
+    course: "Mechanical Engineering",
+    year: "2021",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80"
+  }
+];
+
+// New section: Industry partners
+const industryPartners = [
+  {
+    name: "TechSolutions Global",
+    logo: "https://placehold.co/200x100/e2e8f0/475569?text=TechSolutions",
+    description: "Strategic partner for internships and research collaboration"
+  },
+  {
+    name: "Nexus Innovations",
+    logo: "https://placehold.co/200x100/e2e8f0/475569?text=Nexus",
+    description: "Primary campus recruitment partner"
+  },
+  {
+    name: "FutureTech Inc.",
+    logo: "https://placehold.co/200x100/e2e8f0/475569?text=FutureTech",
+    description: "Joint curriculum development and faculty training"
+  },
+  {
+    name: "GlobalSoft Systems",
+    logo: "https://placehold.co/200x100/e2e8f0/475569?text=GlobalSoft",
+    description: "Scholarship and research funding partner"
   }
 ];
 
@@ -184,7 +237,7 @@ const Index = () => {
                   <Link to="/admissions">Apply Now</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="transition-all duration-300 hover:scale-105 border-blue-700 text-blue-700 hover:bg-blue-50">
-                  <Link to="/campus-tour">Virtual Tour</Link>
+                  <Link to="/campus-tour">Campus Tour</Link>
                 </Button>
               </div>
               
@@ -222,6 +275,30 @@ const Index = () => {
         </div>
       </section>
       
+      {/* New Section: Key Achievements */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-blue-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Our Key Achievements</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Excellence is not just a goal but a continuous journey at DNR Polytechnic
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-8">
+            {keyAchievements.map((achievement, index) => (
+              <div key={index} className="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                <div className="flex justify-center mb-4">
+                  {achievement.icon}
+                </div>
+                <h3 className="text-xl font-bold mb-2 text-gray-900">{achievement.title}</h3>
+                <p className="text-gray-600">{achievement.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
       {/* Application & Admission Section */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
@@ -249,28 +326,6 @@ const Index = () => {
                   </div>
                 ))}
               </div>
-              
-              <div className="mt-8">
-                <h4 className="text-lg font-semibold mb-4">Important Dates</h4>
-                <div className="bg-white p-4 rounded-lg shadow-sm">
-                  <div className="flex justify-between items-center mb-3 pb-2 border-b">
-                    <span className="font-medium">Application Open</span>
-                    <span className="text-blue-600">April 15, 2025</span>
-                  </div>
-                  <div className="flex justify-between items-center mb-3 pb-2 border-b">
-                    <span className="font-medium">Application Deadline</span>
-                    <span className="text-blue-600">June 30, 2025</span>
-                  </div>
-                  <div className="flex justify-between items-center mb-3 pb-2 border-b">
-                    <span className="font-medium">Entrance Exam</span>
-                    <span className="text-blue-600">July 15, 2025</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="font-medium">Session Begins</span>
-                    <span className="text-blue-600">August 1, 2025</span>
-                  </div>
-                </div>
-              </div>
             </div>
             
             <div>
@@ -280,8 +335,40 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Principal's Message Section */}
+      {/* New Section: Student Success Stories */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Student Success Stories</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Our alumni are making significant contributions across various industries
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {successStories.map((story, index) => (
+              <div key={index} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src={story.image} 
+                    alt={story.name} 
+                    className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold mb-2 text-gray-900">{story.name}</h3>
+                  <p className="text-sm text-blue-600 mb-3">{story.course}, {story.year}</p>
+                  <p className="text-gray-600 mb-4">{story.achievement}</p>
+                  <Button variant="outline" size="sm" className="w-full">Read Full Story</Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* Principal's Message Section */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Principal's Message</h2>
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -316,54 +403,125 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Interactive Campus Tour Feature */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* New Section: Career Pathways */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-50 to-indigo-50">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold mb-4 animate-fade-up">Experience Our Campus Virtually</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Explore our state-of-the-art facilities and vibrant campus life through our interactive 360° virtual tour
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Career Pathways</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Our programs open doors to diverse and rewarding career opportunities
             </p>
           </div>
           
-          <CampusTourPreview />
-          
-          <div className="grid md:grid-cols-3 gap-8 mt-16">
-            <div className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <MousePointer className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold">360° Panoramic Views</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 rounded-lg shadow-md relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-100 rounded-bl-full -mr-12 -mt-12 transition-all duration-300 group-hover:bg-blue-200"></div>
+              <div className="relative">
+                <div className="bg-blue-100 p-3 rounded-full inline-flex mb-6">
+                  <Laptop className="h-8 w-8 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">Technology & IT</h3>
+                <ul className="space-y-2 text-gray-600">
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Software Development</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Network Administration</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Cybersecurity</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Cloud Computing</span>
+                  </li>
+                </ul>
+                <Button className="mt-6 bg-blue-600 hover:bg-blue-700">Explore Courses</Button>
               </div>
-              <p className="text-gray-600">
-                Immerse yourself in full 360-degree views of our campus facilities, from modern classrooms to state-of-the-art laboratories.
-              </p>
             </div>
             
-            <div className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <Info className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold">Interactive Hotspots</h3>
+            <div className="bg-white p-8 rounded-lg shadow-md relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-green-100 rounded-bl-full -mr-12 -mt-12 transition-all duration-300 group-hover:bg-green-200"></div>
+              <div className="relative">
+                <div className="bg-green-100 p-3 rounded-full inline-flex mb-6">
+                  <Lightbulb className="h-8 w-8 text-green-600" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">Engineering & Design</h3>
+                <ul className="space-y-2 text-gray-600">
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Mechanical Engineering</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Electrical Systems</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Civil Engineering</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>CAD/CAM Specialist</span>
+                  </li>
+                </ul>
+                <Button className="mt-6 bg-green-600 hover:bg-green-700">Explore Courses</Button>
               </div>
-              <p className="text-gray-600">
-                Click on interactive points throughout the tour to learn more about specific locations with detailed information and media.
-              </p>
             </div>
             
-            <div className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <Headphones className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold">Guided Audio Tour</h3>
+            <div className="bg-white p-8 rounded-lg shadow-md relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-purple-100 rounded-bl-full -mr-12 -mt-12 transition-all duration-300 group-hover:bg-purple-200"></div>
+              <div className="relative">
+                <div className="bg-purple-100 p-3 rounded-full inline-flex mb-6">
+                  <Target className="h-8 w-8 text-purple-600" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">Business & Management</h3>
+                <ul className="space-y-2 text-gray-600">
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Project Management</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Quality Assurance</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Supply Chain Management</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                    <span>Operations Management</span>
+                  </li>
+                </ul>
+                <Button className="mt-6 bg-purple-600 hover:bg-purple-700">Explore Courses</Button>
               </div>
-              <p className="text-gray-600">
-                Follow along with our narrated audio guide that provides insights about our campus history, facilities, and student life.
-              </p>
             </div>
           </div>
+        </div>
+      </section>
+      
+      {/* New Section: Industry Partners */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Our Industry Partners</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              We collaborate with leading companies to provide students with industry exposure and opportunities
+            </p>
+          </div>
           
-          <div className="mt-10 text-center">
-            <Button asChild size="lg" className="bg-blue-700 hover:bg-blue-800">
-              <Link to="/campus-tour">Start Full Campus Tour</Link>
-            </Button>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {industryPartners.map((partner, index) => (
+              <div key={index} className="bg-gray-50 p-6 rounded-lg text-center flex flex-col items-center hover:shadow-md transition-shadow">
+                <img src={partner.logo} alt={partner.name} className="h-16 mb-4" />
+                <h3 className="font-semibold text-gray-900 mb-1">{partner.name}</h3>
+                <p className="text-sm text-gray-600">{partner.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -393,100 +551,8 @@ const Index = () => {
         </div>
       </section>
       
-      {/* Latest News & Events Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">News & Events</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Stay updated with the latest happenings at DNR Polytechnic
-            </p>
-          </div>
-          
-          <Tabs defaultValue="events" className="w-full">
-            <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-10">
-              <TabsTrigger value="events">Upcoming Events</TabsTrigger>
-              <TabsTrigger value="news">Latest News</TabsTrigger>
-            </TabsList>
-            
-            <TabsContent value="events">
-              <div className="grid md:grid-cols-3 gap-8">
-                {upcomingEvents.map((event, index) => (
-                  <Card key={index} className="hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-                    <CardHeader>
-                      <div className="bg-blue-100 text-blue-800 text-xs font-medium inline-block py-1 px-2 rounded mb-2">
-                        {event.date}
-                      </div>
-                      <CardTitle>{event.title}</CardTitle>
-                      <CardDescription>{event.location}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600 mb-4">{event.description}</p>
-                      <Button variant="outline" size="sm" className="w-full">
-                        <Calendar className="mr-2 h-4 w-4" />
-                        Add to Calendar
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-              <div className="text-center mt-8">
-                <Button asChild variant="outline">
-                  <Link to="/notice-board">
-                    View All Events
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-            </TabsContent>
-            
-            <TabsContent value="news">
-              <div className="grid md:grid-cols-2 gap-8">
-                <Card className="hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-                  <CardHeader>
-                    <div className="bg-green-100 text-green-800 text-xs font-medium inline-block py-1 px-2 rounded mb-2">
-                      April 8, 2025
-                    </div>
-                    <CardTitle>DNR Polytechnic Wins Best Institution Award</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 mb-4">
-                      Our institution has been recognized as the "Best Technical Institution" by the State Technical Education Board for excellence in education and infrastructure.
-                    </p>
-                    <Button variant="outline" size="sm">Read More</Button>
-                  </CardContent>
-                </Card>
-                
-                <Card className="hover:shadow-md transition-all duration-300 hover:-translate-y-1">
-                  <CardHeader>
-                    <div className="bg-green-100 text-green-800 text-xs font-medium inline-block py-1 px-2 rounded mb-2">
-                      March 30, 2025
-                    </div>
-                    <CardTitle>New Industry Partnership Announced</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 mb-4">
-                      DNR Polytechnic has signed an MoU with leading tech company TechSolutions for internships, training programs, and placement opportunities for students.
-                    </p>
-                    <Button variant="outline" size="sm">Read More</Button>
-                  </CardContent>
-                </Card>
-              </div>
-              <div className="text-center mt-8">
-                <Button asChild variant="outline">
-                  <Link to="/notice-board">
-                    View All News
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </section>
-      
       {/* Featured Links with enhanced animation */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12 animate-fade-up">Explore DNR Polytechnic</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -509,7 +575,7 @@ const Index = () => {
       </section>
       
       {/* Stats Section with enhanced animation */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat, index) => (

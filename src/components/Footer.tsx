@@ -48,7 +48,7 @@ const Footer = () => {
             
             <div className="w-full h-[300px] md:h-[450px] rounded-lg overflow-hidden shadow-md">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7649.326888734607!2d81.48756706977535!3d16.5430801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a362d5e7ef94f99%3A0x3a2b78f9b48493fe!2sSRKR%20Engineering%20College!5e0!3m2!1sen!2sin!4v1744376712710!5m2!1sen!2sin" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3824.7982622139734!2d81.51716907491466!3d16.53627928421293!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37d3a1c98be8d1%3A0xd54189dc16f3a455!2sDNR%20College%20(Autonomous)!5e0!3m2!1sen!2sin!4v1744387845173!5m2!1sen!2sin" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
