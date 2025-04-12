@@ -24,13 +24,13 @@ import Activities from './pages/Activities';
 import ParentPortal from './pages/ParentPortal';
 import StudentPortal from './pages/StudentPortal';
 import CampusTour from './pages/CampusTour';
-import { Helmet, HelmetProvider } from 'react-helmet';
+import { Helmet } from 'react-helmet';
 import { Toaster } from '@/components/ui/toaster';
 import './App.css';
 
 function App() {
   return (
-    <HelmetProvider>
+    <>
       <Helmet>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,7 +70,7 @@ function App() {
       </Routes>
       
       <Toaster />
-    </HelmetProvider>
+    </>
   );
 }
 
