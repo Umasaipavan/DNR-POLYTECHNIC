@@ -33,6 +33,11 @@ body {
     rgb(var(--background-start-rgb));
 }
 
+/* Add top padding to main content areas to prevent navbar overlap */
+.page-content {
+  padding-top: 5rem; /* This should be at least the height of your navbar */
+}
+
 /* Grid Pattern Background */
 .grid-pattern {
   position: absolute;
@@ -159,6 +164,35 @@ body {
 .panorama-pan {
   background-size: 200% 100%;
   animation: pan 30s linear infinite;
+}
+
+/* Enhanced zoom and drag controls */
+.zoom-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zoom-control-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zoom-control-button:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: scale(1.1);
 }
 
 /* Faculty Card Flip Effect */

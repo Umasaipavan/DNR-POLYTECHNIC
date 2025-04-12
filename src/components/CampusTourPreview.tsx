@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { MousePointer, Info, ArrowRight, Play } from 'lucide-react';
+import { MousePointer, Info, ArrowRight, Play, Video, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +12,9 @@ const CampusTourPreview = () => {
   const toggleSpot = (id: string) => {
     setActiveSpot(activeSpot === id ? null : id);
   };
+  
+  // Sample campus video URL
+  const campusVideoUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4";
   
   return (
     <div className="bg-gray-50 rounded-xl overflow-hidden shadow-md">
@@ -79,7 +82,7 @@ const CampusTourPreview = () => {
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
                 <button
                   onClick={() => setShowVideo(true)}
-                  className="bg-blue-600/90 hover:bg-blue-700 text-white rounded-full w-16 h-16 flex items-center justify-center"
+                  className="bg-blue-600/90 hover:bg-blue-700 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg pulse-animation"
                 >
                   <Play className="h-8 w-8" />
                 </button>
@@ -113,16 +116,17 @@ const CampusTourPreview = () => {
           ) : (
             <div className="w-full h-full bg-black relative">
               <video 
-                src="https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4" 
+                src={campusVideoUrl} 
                 autoPlay 
                 controls
                 className="w-full h-full object-contain"
               />
               <button 
                 onClick={() => setShowVideo(false)}
-                className="absolute top-4 right-4 bg-black/50 text-white p-2 rounded-full hover:bg-black/70"
+                className="absolute top-4 right-4 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 z-10"
+                aria-label="Close video"
               >
-                Close
+                <X className="h-5 w-5" />
               </button>
             </div>
           )}
@@ -135,9 +139,19 @@ const CampusTourPreview = () => {
             <h3 className="font-bold text-lg">Virtual Campus Tour</h3>
             <p className="text-sm text-gray-500">Explore our campus with interactive 360° panoramas and videos</p>
           </div>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/campus-tour">View Full Tour</Link>
-          </Button>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="flex items-center gap-1"
+              onClick={() => setShowVideo(true)}
+            >
+              <Video className="h-3 w-3" /> Watch Video
+            </Button>
+            <Button asChild variant="default" size="sm">
+              <Link to="/campus-tour">View Full Tour</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

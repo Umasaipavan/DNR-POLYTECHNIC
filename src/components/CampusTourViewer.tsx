@@ -1,10 +1,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Info, MousePointer, VolumeX, Volume2, Compass, ZoomIn, ZoomOut, Play, RotateCcw, Video } from 'lucide-react';
+import { Info, MousePointer, VolumeX, Volume2, Compass, ZoomIn, ZoomOut, Play, RotateCcw, Video, Move, Maximize, Minimize } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useToast } from '@/components/ui/use-toast';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Slider } from '@/components/ui/slider';
 
 interface Hotspot {
   id: string;
@@ -24,6 +25,7 @@ interface Location {
   panoramaUrl: string;
   hotspots: Hotspot[];
   audioGuide: string;
+  videoUrl?: string;
 }
 
 interface CampusTourViewerProps {
@@ -36,21 +38,33 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
   const [isLoading, setIsLoading] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
+  const [startY, setStartY] = useState(0);
   const [rotation, setRotation] = useState(0);
+  const [verticalOffset, setVerticalOffset] = useState(0);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [compassDirection, setCompassDirection] = useState("N");
   const [isAutoRotating, setIsAutoRotating] = useState(false);
   const [showVideoDialog, setShowVideoDialog] = useState(false);
+  const [showLocationVideo, setShowLocationVideo] = useState(false);
   const [currentVideo, setCurrentVideo] = useState<string | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const autoRotateIntervalRef = useRef<number | null>(null);
+  const viewerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   
-  // Default sample video URLs for hotspots
+  // Default sample video URLs
   const sampleVideos = [
-    "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
-    "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_2mb.mp4",
-    "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_5mb.mp4"
+    "https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4",
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+  ];
+
+  // College campus video samples
+  const campusVideoSamples = [
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
   ];
   
   // Simulate loading of panorama
@@ -58,8 +72,10 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
     setIsLoading(true);
     setActiveHotspot(null);
     setRotation(0);
+    setVerticalOffset(0);
     setZoomLevel(1);
     setIsAutoRotating(false);
+    setShowLocationVideo(false);
     
     const timer = setTimeout(() => {
       setIsLoading(false);
@@ -120,14 +136,46 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
     };
   }, [isAutoRotating, isDragging]);
 
+  // Toggle fullscreen mode
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      viewerRef.current?.requestFullscreen().catch(err => {
+        toast({
+          title: "Fullscreen Error",
+          description: `Error attempting to enable fullscreen mode: ${err.message}`,
+          variant: "destructive",
+        });
+      });
+      setIsFullscreen(true);
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    }
+  };
+
+  // Listen for fullscreen change events
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
   const toggleHotspot = (id: string) => {
     setActiveHotspot(activeHotspot === id ? null : id);
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
-    if (!isLoading) {
+    if (!isLoading && !showLocationVideo) {
       setIsDragging(true);
       setStartX(e.clientX);
+      setStartY(e.clientY);
       if (isAutoRotating) {
         setIsAutoRotating(false);
       }
@@ -136,9 +184,20 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (isDragging) {
-      const difference = e.clientX - startX;
-      setRotation(prev => prev + difference / 5);
+      const horizontalDifference = e.clientX - startX;
+      const verticalDifference = e.clientY - startY;
+      
+      setRotation(prev => prev + horizontalDifference / 5);
+      
+      // Limit vertical panning to prevent going too far up or down
+      const newVerticalOffset = Math.max(
+        -50, 
+        Math.min(50, verticalOffset + verticalDifference / 10)
+      );
+      setVerticalOffset(newVerticalOffset);
+      
       setStartX(e.clientX);
+      setStartY(e.clientY);
     }
   };
 
@@ -151,11 +210,15 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
   };
 
   const handleZoomIn = () => {
-    setZoomLevel(prev => Math.min(prev + 0.2, 2));
+    setZoomLevel(prev => Math.min(prev + 0.2, 3));
   };
 
   const handleZoomOut = () => {
     setZoomLevel(prev => Math.max(prev - 0.2, 0.6));
+  };
+  
+  const handleZoomChange = (value: number[]) => {
+    setZoomLevel(value[0]);
   };
   
   const toggleAutoRotate = () => {
@@ -164,6 +227,7 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
   
   const resetView = () => {
     setRotation(0);
+    setVerticalOffset(0);
     setZoomLevel(1);
     setIsAutoRotating(false);
   };
@@ -183,8 +247,15 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
     }
   };
 
+  const playLocationVideo = () => {
+    const videoIndex = location.id % campusVideoSamples.length;
+    const videoUrl = location.videoUrl || campusVideoSamples[videoIndex];
+    setCurrentVideo(videoUrl);
+    setShowLocationVideo(true);
+  };
+
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full" ref={viewerRef}>
       {/* Hidden audio element for the tour guide */}
       {audioEnabled && (
         <audio
@@ -204,12 +275,29 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
             <p className="text-gray-600">Loading panorama...</p>
           </div>
         </div>
+      ) : showLocationVideo ? (
+        <div className="absolute inset-0 bg-black flex items-center justify-center">
+          <div className="relative w-full h-full">
+            <video 
+              src={currentVideo || ""}
+              controls
+              autoPlay
+              className="w-full h-full object-contain"
+            />
+            <button 
+              onClick={() => setShowLocationVideo(false)}
+              className="absolute top-4 right-4 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 z-10"
+            >
+              Close Video
+            </button>
+          </div>
+        </div>
       ) : (
         <div 
           className={`absolute inset-0 bg-center bg-cover transition-transform ${getCursorStyle()}`}
           style={{ 
             backgroundImage: `url(${location.imageUrl})`,
-            transform: `translateX(${-rotation}px) scale(${zoomLevel})`,
+            transform: `translateX(${-rotation}px) translateY(${verticalOffset}px) scale(${zoomLevel})`,
             transformOrigin: 'center center'
           }}
           onMouseDown={handleMouseDown}
@@ -292,6 +380,16 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
             </div>
           ))}
           
+          {/* Video Button Overlay */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+            <Button 
+              onClick={playLocationVideo}
+              className="bg-blue-600/80 hover:bg-blue-700 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg"
+            >
+              <Play className="h-8 w-8" />
+            </Button>
+          </div>
+          
           {/* Controls and UI overlays */}
           <div className="absolute bottom-4 left-0 right-0 flex justify-center">
             <div className="bg-black/30 backdrop-blur-sm rounded-full flex items-center p-1 shadow-lg">
@@ -308,9 +406,9 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
                 variant="ghost" 
                 size="icon" 
                 className="text-white hover:bg-white/20 rounded-full" 
-                title="Drag to rotate"
+                title="Drag to rotate and pan"
               >
-                <MousePointer className="h-4 w-4" />
+                <Move className="h-4 w-4" />
               </Button>
               <Button 
                 variant="ghost" 
@@ -359,6 +457,35 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
               >
                 <RotateCcw className="h-4 w-4" />
               </Button>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-white hover:bg-white/20 rounded-full"
+                onClick={toggleFullscreen}
+                title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              >
+                {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+              </Button>
+            </div>
+          </div>
+          
+          {/* Zoom Slider */}
+          <div className="absolute left-4 bottom-20 bg-black/30 backdrop-blur-sm rounded-lg py-2 px-3 z-10">
+            <div className="flex items-center gap-2">
+              <ZoomOut className="h-3 w-3 text-white" />
+              <Slider
+                defaultValue={[1]}
+                min={0.6}
+                max={3}
+                step={0.1}
+                value={[zoomLevel]}
+                onValueChange={handleZoomChange}
+                className="w-24 mx-2"
+              />
+              <ZoomIn className="h-3 w-3 text-white" />
+            </div>
+            <div className="text-center text-white text-xs mt-1">
+              {Math.round(zoomLevel * 100)}%
             </div>
           </div>
           
@@ -377,10 +504,14 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
             {location.name}
           </div>
           
-          {/* Zoom level indicator */}
-          <div className="absolute left-4 bottom-4 bg-black/30 backdrop-blur-sm rounded-lg px-2 py-1 text-white text-xs">
-            {Math.round(zoomLevel * 100)}%
-          </div>
+          {/* Play video button */}
+          <Button 
+            variant="outline" 
+            className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-black/30 text-white border-white/50 hover:bg-black/50"
+            onClick={playLocationVideo}
+          >
+            <Video className="h-4 w-4 mr-2" /> Watch Campus Video
+          </Button>
         </div>
       )}
       
