@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
@@ -31,8 +30,7 @@ const navItems = [
     dropdown: true,
     items: [
       { name: 'Courses', path: '/courses' },
-      { name: 'Departments', path: '/departments' },
-      { name: 'Academic Calendar', path: '/academic-calendar' }
+      { name: 'Departments', path: '/departments' }
     ]
   },
   { 
