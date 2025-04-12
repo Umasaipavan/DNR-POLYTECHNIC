@@ -18,13 +18,12 @@ import Hostel from './pages/Hostel';
 import Newsletter from './pages/Newsletter';
 import Resources from './pages/Resources';
 import SocialMedia from './pages/SocialMedia';
-import AcademicCalendar from './pages/AcademicCalendar';
 import CampusLife from './pages/CampusLife';
 import Activities from './pages/Activities';
 import ParentPortal from './pages/ParentPortal';
 import StudentPortal from './pages/StudentPortal';
 import CampusTour from './pages/CampusTour';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { Toaster } from '@/components/ui/toaster';
 import './App.css';
 
@@ -60,7 +59,6 @@ function App() {
         <Route path="/newsletter" element={<Newsletter />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/social-media" element={<SocialMedia />} />
-        <Route path="/academic-calendar" element={<AcademicCalendar />} />
         <Route path="/campus-life" element={<CampusLife />} />
         <Route path="/activities" element={<Activities />} />
         <Route path="/parent-portal" element={<ParentPortal />} />

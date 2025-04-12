@@ -1,4 +1,5 @@
-import { Camera, Map, Image as ImageIcon, Info, Headphones, MousePointer, ChevronRight, Compass, View, BookOpen } from 'lucide-react';
+
+import { Camera, Map, Image as ImageIcon, Info, Headphones, MousePointer, ChevronRight, Compass, View, BookOpen, Video } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CampusTourViewer from '@/components/CampusTourViewer';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/components/ui/use-toast';
+import { Badge } from '@/components/ui/badge';
 
 const campusLocations = [
   {
@@ -16,9 +18,29 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-academic-building.jpg",
     hotspots: [
-      { id: "info-1", position: { x: 10, y: 20 }, title: "Reception Area", content: "Our welcoming reception desk assists students, parents, and visitors with inquiries and directions.", hasImage: true },
-      { id: "info-2", position: { x: 40, y: 50 }, title: "Main Hallway", content: "The central corridor connecting various departments and facilities, featuring displays of student achievements.", hasImage: true, hasVideo: true },
-      { id: "info-3", position: { x: 70, y: 30 }, title: "Administrative Office", content: "Where students can handle admission procedures, fee payments, and obtain official documents.", hasVideo: true }
+      { 
+        id: "info-1", 
+        position: { x: 10, y: 20 }, 
+        title: "Reception Area", 
+        content: "Our welcoming reception desk assists students, parents, and visitors with inquiries and directions.", 
+        hasImage: true 
+      },
+      { 
+        id: "info-2", 
+        position: { x: 40, y: 50 }, 
+        title: "Main Hallway", 
+        content: "The central corridor connecting various departments and facilities, featuring displays of student achievements.", 
+        hasImage: true, 
+        hasVideo: true,
+        videoUrl: "https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4"
+      },
+      { 
+        id: "info-3", 
+        position: { x: 70, y: 30 }, 
+        title: "Administrative Office", 
+        content: "Where students can handle admission procedures, fee payments, and obtain official documents.", 
+        hasVideo: true 
+      }
     ],
     audioGuide: "audio-academic-building.mp3",
     icon: ImageIcon,
@@ -31,9 +53,29 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-cs-labs.jpg",
     hotspots: [
-      { id: "info-4", position: { x: 30, y: 40 }, title: "Programming Lab", content: "Equipped with high-performance computers for coding and software development projects.", hasImage: true },
-      { id: "info-5", position: { x: 60, y: 30 }, title: "Hardware Lab", content: "Dedicated space for computer hardware assembly, networking, and troubleshooting exercises.", hasImage: true, hasVideo: true },
-      { id: "info-6", position: { x: 20, y: 70 }, title: "Research Corner", content: "A quiet area where students can work on advanced research projects and collaborate with faculty.", hasVideo: true }
+      { 
+        id: "info-4", 
+        position: { x: 30, y: 40 }, 
+        title: "Programming Lab", 
+        content: "Equipped with high-performance computers for coding and software development projects.", 
+        hasImage: true 
+      },
+      { 
+        id: "info-5", 
+        position: { x: 60, y: 30 }, 
+        title: "Hardware Lab", 
+        content: "Dedicated space for computer hardware assembly, networking, and troubleshooting exercises.", 
+        hasImage: true, 
+        hasVideo: true,
+        videoUrl: "https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4"
+      },
+      { 
+        id: "info-6", 
+        position: { x: 20, y: 70 }, 
+        title: "Research Corner", 
+        content: "A quiet area where students can work on advanced research projects and collaborate with faculty.", 
+        hasVideo: true 
+      }
     ],
     audioGuide: "audio-cs-lab.mp3",
     icon: Camera,
@@ -46,9 +88,29 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-mech-workshop.jpg",
     hotspots: [
-      { id: "info-7", position: { x: 20, y: 60 }, title: "Machine Shop", content: "Features various machine tools for metal work and fabrication, including lathes and milling machines.", hasImage: true },
-      { id: "info-8", position: { x: 50, y: 20 }, title: "CAD/CAM Lab", content: "Computer-aided design and manufacturing laboratory with industry-standard software and equipment.", hasImage: true, hasVideo: true },
-      { id: "info-9", position: { x: 80, y: 40 }, title: "Material Testing Area", content: "Where students conduct experiments to test the strength and properties of various materials.", hasVideo: true }
+      { 
+        id: "info-7", 
+        position: { x: 20, y: 60 }, 
+        title: "Machine Shop", 
+        content: "Features various machine tools for metal work and fabrication, including lathes and milling machines.", 
+        hasImage: true 
+      },
+      { 
+        id: "info-8", 
+        position: { x: 50, y: 20 }, 
+        title: "CAD/CAM Lab", 
+        content: "Computer-aided design and manufacturing laboratory with industry-standard software and equipment.", 
+        hasImage: true, 
+        hasVideo: true,
+        videoUrl: "https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4" 
+      },
+      { 
+        id: "info-9", 
+        position: { x: 80, y: 40 }, 
+        title: "Material Testing Area", 
+        content: "Where students conduct experiments to test the strength and properties of various materials.", 
+        hasVideo: true 
+      }
     ],
     audioGuide: "audio-mech-workshop.mp3",
     icon: Camera,
@@ -61,11 +123,25 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-electronics-lab.jpg",
     hotspots: [
-      { id: "info-7", position: { x: 40, y: 30 }, title: "Circuit Design Area", content: "Workstations for designing and testing electronic circuits." },
-      { id: "info-8", position: { x: 70, y: 50 }, title: "Microcontroller Lab", content: "Specialized lab for programming and testing microcontrollers." }
+      { 
+        id: "info-10", 
+        position: { x: 40, y: 30 }, 
+        title: "Circuit Design Area", 
+        content: "Workstations for designing and testing electronic circuits.", 
+        hasImage: true,
+        hasVideo: true
+      },
+      { 
+        id: "info-11", 
+        position: { x: 70, y: 50 }, 
+        title: "Microcontroller Lab", 
+        content: "Specialized lab for programming and testing microcontrollers.", 
+        hasImage: true 
+      }
     ],
     audioGuide: "audio-electronics-lab.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["Oscilloscopes", "Breadboard Stations", "Embedded Systems"]
   },
   {
     id: 5,
@@ -74,11 +150,25 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-library.jpg",
     hotspots: [
-      { id: "info-9", position: { x: 20, y: 40 }, title: "Reading Area", content: "Quiet space for individual study and reading." },
-      { id: "info-10", position: { x: 50, y: 60 }, title: "Digital Resources Section", content: "Computers for accessing online journals and e-books." }
+      { 
+        id: "info-12", 
+        position: { x: 20, y: 40 }, 
+        title: "Reading Area", 
+        content: "Quiet space for individual study and reading.", 
+        hasImage: true 
+      },
+      { 
+        id: "info-13", 
+        position: { x: 50, y: 60 }, 
+        title: "Digital Resources Section", 
+        content: "Computers for accessing online journals and e-books.", 
+        hasImage: true,
+        hasVideo: true
+      }
     ],
     audioGuide: "audio-library.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["Digital Catalog", "Reading Rooms", "Research Journals"]
   },
   {
     id: 6,
@@ -87,11 +177,25 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-hostel.jpg",
     hotspots: [
-      { id: "info-11", position: { x: 30, y: 30 }, title: "Student Room", content: "Well-furnished rooms with essential amenities for comfortable stay." },
-      { id: "info-12", position: { x: 60, y: 40 }, title: "Common Room", content: "Recreational space with indoor games and television." }
+      { 
+        id: "info-14", 
+        position: { x: 30, y: 30 }, 
+        title: "Student Room", 
+        content: "Well-furnished rooms with essential amenities for comfortable stay.", 
+        hasImage: true,
+        hasVideo: true
+      },
+      { 
+        id: "info-15", 
+        position: { x: 60, y: 40 }, 
+        title: "Common Room", 
+        content: "Recreational space with indoor games and television.", 
+        hasImage: true 
+      }
     ],
     audioGuide: "audio-hostel.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["Wi-Fi Coverage", "Security System", "Cafeteria Access"]
   },
   {
     id: 7,
@@ -100,11 +204,25 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-sports.jpg",
     hotspots: [
-      { id: "info-13", position: { x: 40, y: 20 }, title: "Indoor Stadium", content: "Multipurpose indoor court for badminton, basketball, and other sports." },
-      { id: "info-14", position: { x: 70, y: 60 }, title: "Fitness Center", content: "Modern gym equipment for physical fitness." }
+      { 
+        id: "info-16", 
+        position: { x: 40, y: 20 }, 
+        title: "Indoor Stadium", 
+        content: "Multipurpose indoor court for badminton, basketball, and other sports.", 
+        hasImage: true 
+      },
+      { 
+        id: "info-17", 
+        position: { x: 70, y: 60 }, 
+        title: "Fitness Center", 
+        content: "Modern gym equipment for physical fitness.", 
+        hasImage: true,
+        hasVideo: true
+      }
     ],
     audioGuide: "audio-sports.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["Indoor Courts", "Outdoor Fields", "Fitness Equipment"]
   },
   {
     id: 8,
@@ -113,11 +231,48 @@ const campusLocations = [
     imageUrl: "https://images.unsplash.com/photo-1606788075819-9574a6edfab3?q=80&w=1000&auto=format&fit=crop",
     panoramaUrl: "/360-cafeteria.jpg",
     hotspots: [
-      { id: "info-15", position: { x: 30, y: 50 }, title: "Dining Area", content: "Spacious seating arrangements for students and staff." },
-      { id: "info-16", position: { x: 60, y: 40 }, title: "Food Counter", content: "Serves a variety of nutritious meals and snacks." }
+      { 
+        id: "info-18", 
+        position: { x: 30, y: 50 }, 
+        title: "Dining Area", 
+        content: "Spacious seating arrangements for students and staff.", 
+        hasImage: true,
+        hasVideo: true
+      },
+      { 
+        id: "info-19", 
+        position: { x: 60, y: 40 }, 
+        title: "Food Counter", 
+        content: "Serves a variety of nutritious meals and snacks.", 
+        hasImage: true 
+      }
     ],
     audioGuide: "audio-cafeteria.mp3",
-    icon: Camera
+    icon: Camera,
+    features: ["Multiple Cuisines", "Outdoor Seating", "Snack Stations"]
+  }
+];
+
+const tourHighlights = [
+  {
+    title: "Interactive 360° Views",
+    description: "Experience our campus from every angle",
+    icon: Compass
+  },
+  {
+    title: "Video Showcases",
+    description: "Watch videos of key facilities and events",
+    icon: Video
+  },
+  {
+    title: "Audio Guides",
+    description: "Listen to narrated descriptions as you explore",
+    icon: Headphones
+  },
+  {
+    title: "Information Hotspots",
+    description: "Click on interactive points for detailed information",
+    icon: Info
   }
 ];
 
@@ -166,14 +321,30 @@ const CampusTour = () => {
   return (
     <div className="min-h-screen bg-gray-50 page-transition-wrapper">
       <Navbar />
-      <div className="pt-24">
-        <PageHeader 
-          title="Interactive Campus Tour" 
-          description="Explore our state-of-the-art facilities and vibrant campus life in 360°"
-        />
-      </div>
+      <PageHeader 
+        title="Interactive Campus Tour" 
+        description="Explore our state-of-the-art facilities and vibrant campus life in 360°"
+        image="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+      />
       
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        {/* Tour highlights */}
+        <div className="mb-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+          {tourHighlights.map((highlight, index) => (
+            <Card key={index} className="bg-white hover:shadow-md transition-shadow">
+              <CardContent className="p-6">
+                <div className="flex flex-col items-center text-center">
+                  <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                    <highlight.icon className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <h3 className="font-semibold mb-2">{highlight.title}</h3>
+                  <p className="text-sm text-gray-600">{highlight.description}</p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      
         <div className="bg-white p-6 rounded-lg shadow-sm mb-12 animate-fade-in-up">
           <div className="flex flex-col md:flex-row items-start gap-8">
             <div className="w-full md:w-1/4">
@@ -263,22 +434,27 @@ const CampusTour = () => {
                 </TabsList>
                 
                 <TabsContent value="tour" className="mt-0">
-                  <div className="bg-gray-100 rounded-lg overflow-hidden">
-                    <div className="aspect-w-16 aspect-h-9">
+                  <div className="bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
+                    <div className="aspect-w-16 aspect-h-9 bg-black">
                       <CampusTourViewer location={selectedLocation} audioEnabled={audioEnabled} />
                     </div>
                     <div className="p-4 bg-white border-t border-gray-200">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                         <div>
-                          <h3 className="font-semibold">{selectedLocation.name}</h3>
+                          <div className="flex items-center">
+                            <h3 className="font-semibold text-lg">{selectedLocation.name}</h3>
+                            <Badge variant="outline" className="ml-2 bg-blue-50 text-blue-700 border-blue-200">
+                              {selectedLocation.hotspots.length} Hotspots
+                            </Badge>
+                          </div>
                           <p className="text-sm text-gray-500">{selectedLocation.description}</p>
                         </div>
                         <div className="flex space-x-2">
-                          <Button size="sm" variant="outline">
+                          <Button size="sm" variant="outline" className="hidden sm:flex">
                             <MousePointer className="h-4 w-4 mr-1" />
                             Rotate
                           </Button>
-                          <Button size="sm" variant="outline">
+                          <Button size="sm" variant="outline" className="hidden sm:flex">
                             <Info className="h-4 w-4 mr-1" />
                             Hotspots
                           </Button>
@@ -291,20 +467,24 @@ const CampusTour = () => {
                     <h4 className="font-medium text-blue-800 mb-2 flex items-center">
                       <Compass className="h-4 w-4 mr-2" /> Navigation Tips
                     </h4>
-                    <ul className="space-y-1 text-sm text-blue-700">
-                      <li className="flex items-start">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="flex items-start">
                         <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
-                        Click and drag to look around the 360° panorama
-                      </li>
-                      <li className="flex items-start">
+                        <span className="text-sm text-blue-700">Click and drag to look around the 360° panorama</span>
+                      </div>
+                      <div className="flex items-start">
                         <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
-                        Click on hotspots (blue dots) to get more information
-                      </li>
-                      <li className="flex items-start">
+                        <span className="text-sm text-blue-700">Click on hotspots (blue dots) to get more information</span>
+                      </div>
+                      <div className="flex items-start">
                         <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
-                        Use zoom controls to get a closer look at details
-                      </li>
-                    </ul>
+                        <span className="text-sm text-blue-700">Use zoom controls to get a closer look at details</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="inline-block w-4 h-4 bg-blue-200 rounded-full mr-2 mt-0.5"></span>
+                        <span className="text-sm text-blue-700">Enable audio guide for narrated experience</span>
+                      </div>
+                    </div>
                   </div>
                 </TabsContent>
                 
@@ -329,10 +509,19 @@ const CampusTour = () => {
                       </div>
                       
                       <h4 className="font-semibold mb-2">Points of Interest:</h4>
-                      <ul className="list-disc list-inside space-y-1 mb-4">
+                      <ul className="space-y-3 mb-4">
                         {selectedLocation.hotspots.map(hotspot => (
-                          <li key={hotspot.id} className="text-gray-700">
-                            <span className="font-medium">{hotspot.title}</span> - {hotspot.content}
+                          <li key={hotspot.id} className="p-3 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div className="flex items-center gap-2 mb-1">
+                              <Info className="h-4 w-4 text-blue-600" />
+                              <span className="font-medium">{hotspot.title}</span>
+                              {hotspot.hasVideo && (
+                                <Badge variant="outline" className="text-xs bg-red-50 text-red-700 border-red-200">
+                                  Video
+                                </Badge>
+                              )}
+                            </div>
+                            <p className="text-sm text-gray-700 ml-6">{hotspot.content}</p>
                           </li>
                         ))}
                       </ul>
@@ -348,33 +537,59 @@ const CampusTour = () => {
                 </TabsContent>
                 
                 <TabsContent value="gallery">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="rounded-lg overflow-hidden">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="rounded-lg overflow-hidden aspect-video">
                       <img 
                         src={selectedLocation.imageUrl} 
                         alt={selectedLocation.name}
-                        className="w-full h-48 object-cover" 
+                        className="w-full h-full object-cover transition-transform hover:scale-105" 
                       />
                     </div>
-                    <div className="rounded-lg overflow-hidden">
-                      <img 
-                        src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop" 
-                        alt="Campus View"
-                        className="w-full h-48 object-cover" 
-                      />
-                    </div>
-                    <div className="rounded-lg overflow-hidden">
+                    <div className="rounded-lg overflow-hidden aspect-video">
                       <img 
                         src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
                         alt="Campus Building"
-                        className="w-full h-48 object-cover" 
+                        className="w-full h-full object-cover transition-transform hover:scale-105" 
                       />
                     </div>
-                    <div className="rounded-lg overflow-hidden">
+                    <div className="rounded-lg overflow-hidden aspect-video">
                       <img 
                         src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
                         alt="Campus Life"
-                        className="w-full h-48 object-cover" 
+                        className="w-full h-full object-cover transition-transform hover:scale-105" 
+                      />
+                    </div>
+                    <div className="rounded-lg overflow-hidden aspect-video">
+                      <img 
+                        src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop" 
+                        alt="Campus View"
+                        className="w-full h-full object-cover transition-transform hover:scale-105" 
+                      />
+                    </div>
+                    <div className="rounded-lg overflow-hidden aspect-video">
+                      <img 
+                        src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop"
+                        alt="Computer Lab"
+                        className="w-full h-full object-cover transition-transform hover:scale-105" 
+                      />
+                    </div>
+                    <div className="rounded-lg overflow-hidden aspect-video">
+                      <img 
+                        src="https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=1000&auto=format&fit=crop"
+                        alt="Library"
+                        className="w-full h-full object-cover transition-transform hover:scale-105" 
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="mt-6">
+                    <h3 className="font-semibold text-lg mb-4">Campus Video Showcase</h3>
+                    <div className="aspect-video bg-black rounded-lg overflow-hidden">
+                      <video 
+                        src="https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4" 
+                        className="w-full h-full object-contain" 
+                        controls
+                        poster="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
                       />
                     </div>
                   </div>
@@ -413,15 +628,25 @@ const CampusTour = () => {
                     <span className="text-sm font-medium">Hotspots</span>
                   </div>
                 </div>
-                <Button className="w-full sm:w-auto">Start Guided Tour</Button>
+                <Button 
+                  className="w-full sm:w-auto"
+                  onClick={startGuidedTour}
+                >
+                  Start Guided Tour
+                </Button>
               </div>
-              <div className="aspect-w-16 aspect-h-9 bg-gray-100 rounded-lg overflow-hidden">
-                <div className="flex items-center justify-center h-full bg-gray-200">
-                  <div className="text-center p-8">
-                    <Camera className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-                    <p className="text-gray-500">360° Virtual Tour Preview</p>
-                  </div>
-                </div>
+              <div className="aspect-video rounded-lg overflow-hidden border border-gray-200">
+                <video 
+                  className="w-full h-full object-cover" 
+                  autoPlay 
+                  muted 
+                  loop
+                  playsInline
+                  poster="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                >
+                  <source src="https://storage.googleapis.com/webfundamentals-assets/videos/chrome.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             </div>
           </div>

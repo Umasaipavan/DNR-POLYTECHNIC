@@ -1,9 +1,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Info, MousePointer, VolumeX, Volume2, Compass, ZoomIn, ZoomOut, Play, RotateCcw } from 'lucide-react';
+import { Info, MousePointer, VolumeX, Volume2, Compass, ZoomIn, ZoomOut, Play, RotateCcw, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useToast } from '@/components/ui/use-toast';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 interface Hotspot {
   id: string;
@@ -12,6 +13,7 @@ interface Hotspot {
   content: string;
   hasImage?: boolean;
   hasVideo?: boolean;
+  videoUrl?: string;
 }
 
 interface Location {
@@ -38,8 +40,18 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
   const [zoomLevel, setZoomLevel] = useState(1);
   const [compassDirection, setCompassDirection] = useState("N");
   const [isAutoRotating, setIsAutoRotating] = useState(false);
+  const [showVideoDialog, setShowVideoDialog] = useState(false);
+  const [currentVideo, setCurrentVideo] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const autoRotateIntervalRef = useRef<number | null>(null);
   const { toast } = useToast();
+  
+  // Default sample video URLs for hotspots
+  const sampleVideos = [
+    "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+    "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_2mb.mp4",
+    "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_5mb.mp4"
+  ];
   
   // Simulate loading of panorama
   useEffect(() => {
@@ -58,6 +70,13 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
           description: `Now playing audio guide for ${location.name}`,
           variant: "default",
         });
+        
+        // Play audio if available
+        if (audioRef.current) {
+          audioRef.current.play().catch(err => {
+            console.log("Audio autoplay prevented:", err);
+          });
+        }
       }
     }, 1500);
     
@@ -66,6 +85,11 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
       if (autoRotateIntervalRef.current) {
         clearInterval(autoRotateIntervalRef.current);
         autoRotateIntervalRef.current = null;
+      }
+      // Stop audio when changing locations
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
       }
     };
   }, [location, audioEnabled, toast]);
@@ -147,9 +171,31 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
   const getCursorStyle = () => {
     return isDragging ? 'cursor-grabbing' : 'cursor-grab';
   };
+  
+  const playVideo = (hotspotId: string) => {
+    const hotspot = location.hotspots.find(h => h.id === hotspotId);
+    if (hotspot && hotspot.hasVideo) {
+      // Use provided video URL or fallback to a sample video
+      const videoIndex = parseInt(hotspotId.replace(/\D/g, '')) % sampleVideos.length;
+      const videoUrl = hotspot.videoUrl || sampleVideos[videoIndex];
+      setCurrentVideo(videoUrl);
+      setShowVideoDialog(true);
+    }
+  };
 
   return (
     <div className="relative w-full h-full">
+      {/* Hidden audio element for the tour guide */}
+      {audioEnabled && (
+        <audio
+          ref={audioRef}
+          src={`https://audio-samples.github.io/samples/mp3/blizzard_biased/sample-0.mp3`}
+          preload="auto"
+          loop
+          className="hidden"
+        />
+      )}
+      
       {/* Placeholder for actual 360 viewer - would be replaced with a proper panorama viewer */}
       {isLoading ? (
         <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
@@ -225,8 +271,13 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
                   {/* Show video option if available */}
                   {hotspot.hasVideo && (
                     <div className="mb-3">
-                      <Button variant="outline" size="sm" className="w-full">
-                        <Play className="h-3 w-3 mr-2" /> Watch Video Tour
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="w-full"
+                        onClick={() => playVideo(hotspot.id)}
+                      >
+                        <Video className="h-3 w-3 mr-2" /> Watch Video Tour
                       </Button>
                     </div>
                   )}
@@ -283,9 +334,18 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
                 variant="ghost" 
                 size="icon" 
                 className="text-white hover:bg-white/20 rounded-full"
-                onClick={() => toast({
-                  title: audioEnabled ? "Audio Guide Paused" : "Audio Guide Started",
-                })}
+                onClick={() => {
+                  if (audioRef.current) {
+                    if (audioRef.current.paused) {
+                      audioRef.current.play().catch(err => console.log("Audio play prevented:", err));
+                    } else {
+                      audioRef.current.pause();
+                    }
+                  }
+                  toast({
+                    title: audioEnabled ? "Audio Guide Paused" : "Audio Guide Started",
+                  });
+                }}
                 title={audioEnabled ? "Mute audio guide" : "Play audio guide"}
               >
                 {audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -323,6 +383,36 @@ const CampusTourViewer: React.FC<CampusTourViewerProps> = ({ location, audioEnab
           </div>
         </div>
       )}
+      
+      {/* Video Dialog */}
+      <Dialog open={showVideoDialog} onOpenChange={setShowVideoDialog}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>Video Tour</DialogTitle>
+            <DialogDescription>
+              Explore our campus facilities through this video tour
+            </DialogDescription>
+          </DialogHeader>
+          <div className="aspect-video w-full rounded-md overflow-hidden bg-black">
+            {currentVideo && (
+              <video
+                src={currentVideo}
+                controls
+                autoPlay
+                className="w-full h-full"
+                onError={(e) => {
+                  console.error("Video error:", e);
+                  toast({
+                    title: "Video Error",
+                    description: "Unable to play this video. Please try another location.",
+                    variant: "destructive",
+                  });
+                }}
+              />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
