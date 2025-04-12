@@ -9,10 +9,6 @@ const CampusTourPreview = () => {
   const [activeSpot, setActiveSpot] = useState<string | null>(null);
   const [showVideo, setShowVideo] = useState(false);
   
-  const toggleSpot = (id: string) => {
-    setActiveSpot(activeSpot === id ? null : id);
-  };
-  
   // Sample campus video URL
   const campusVideoUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4";
   

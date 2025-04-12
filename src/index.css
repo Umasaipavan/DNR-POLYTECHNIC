@@ -272,3 +272,37 @@ body {
 .faculty-card-container {
   height: 400px;
 }
+
+/* Enhanced zoom and drag functionality for campus tour */
+.drag-viewer {
+  cursor: grab;
+}
+
+.drag-viewer:active {
+  cursor: grabbing;
+}
+
+/* Video container styles */
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.video-controls-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.5);
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.3s;
+}
+
+.video-container:hover .video-controls-overlay {
+  opacity: 1;
+}
