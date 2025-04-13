@@ -1,12 +1,37 @@
 
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
+import ApplicationForm from '@/components/ApplicationForm';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { GraduationCap, CalendarIcon, FileText, ClipboardList, Pencil, CreditCard } from 'lucide-react';
+import { GraduationCap, CalendarIcon, FileText, ClipboardList, Pencil, CreditCard, BookOpen, CheckCircle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from '@/hooks/use-toast';
 
 const Admissions = () => {
+  const [activeStep, setActiveStep] = useState(1);
+  const { toast } = useToast();
+  
+  const handleNextStep = () => {
+    if (activeStep < 4) {
+      setActiveStep(activeStep + 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast({
+        title: `Step ${activeStep} completed`,
+        description: `Moving to Step ${activeStep + 1} of the admission process.`,
+      });
+    }
+  };
+  
+  const handlePrevStep = () => {
+    if (activeStep > 1) {
+      setActiveStep(activeStep - 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+  
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -16,11 +41,12 @@ const Admissions = () => {
       />
       
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <Tabs defaultValue="process" className="w-full">
+        <Tabs defaultValue={activeStep === 1 ? "process" : "application"} className="w-full">
           <TabsList className="grid w-full md:w-auto md:inline-flex grid-cols-3 h-auto">
             <TabsTrigger value="process">Admission Process</TabsTrigger>
             <TabsTrigger value="eligibility">Eligibility</TabsTrigger>
             <TabsTrigger value="fees">Fee Structure</TabsTrigger>
+            <TabsTrigger value="application">Apply Now</TabsTrigger>
           </TabsList>
           
           <TabsContent value="process">
@@ -30,7 +56,10 @@ const Admissions = () => {
               </CardHeader>
               <CardContent className="space-y-8">
                 <div className="grid md:grid-cols-3 gap-6">
-                  <Card className="bg-primary/5 border-primary/20">
+                  <Card className="bg-primary/5 border-primary/20 relative">
+                    <div className="absolute top-0 right-0 bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center -mt-3 -mr-3">
+                      1
+                    </div>
                     <CardContent className="pt-6">
                       <div className="text-center mb-4">
                         <div className="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
@@ -43,7 +72,10 @@ const Admissions = () => {
                     </CardContent>
                   </Card>
                   
-                  <Card className="bg-primary/5 border-primary/20">
+                  <Card className="bg-primary/5 border-primary/20 relative">
+                    <div className="absolute top-0 right-0 bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center -mt-3 -mr-3">
+                      2
+                    </div>
                     <CardContent className="pt-6">
                       <div className="text-center mb-4">
                         <div className="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
@@ -56,7 +88,10 @@ const Admissions = () => {
                     </CardContent>
                   </Card>
                   
-                  <Card className="bg-primary/5 border-primary/20">
+                  <Card className="bg-primary/5 border-primary/20 relative">
+                    <div className="absolute top-0 right-0 bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center -mt-3 -mr-3">
+                      3
+                    </div>
                     <CardContent className="pt-6">
                       <div className="text-center mb-4">
                         <div className="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
@@ -116,7 +151,9 @@ const Admissions = () => {
                 </div>
                 
                 <div className="text-center">
-                  <Button size="lg">Apply Now</Button>
+                  <Button size="lg" onClick={() => document.querySelector('[data-value="application"]')?.click()}>
+                    Apply Now
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -239,6 +276,242 @@ const Admissions = () => {
                     </p>
                     <Button variant="outline" size="sm">Scholarship Details</Button>
                   </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="application">
+            <Card className="mb-8">
+              <CardHeader>
+                <CardTitle>Online Application Process</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="mb-6">
+                  <div className="flex items-center space-x-2 mb-4">
+                    <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                      {activeStep}
+                    </div>
+                    <h3 className="text-lg font-medium">
+                      {activeStep === 1 && "Personal Information"}
+                      {activeStep === 2 && "Document Upload"}
+                      {activeStep === 3 && "Fee Payment"}
+                      {activeStep === 4 && "Application Complete"}
+                    </h3>
+                  </div>
+                  
+                  <div className="w-full bg-gray-200 h-2 rounded-full mb-8">
+                    <div 
+                      className="bg-primary h-2 rounded-full transition-all duration-500" 
+                      style={{ width: `${(activeStep / 4) * 100}%` }}
+                    ></div>
+                  </div>
+                  
+                  {activeStep === 1 && (
+                    <div className="max-w-3xl mx-auto">
+                      <ApplicationForm />
+                      
+                      <div className="flex justify-end mt-6">
+                        <Button onClick={handleNextStep}>Continue to Document Upload</Button>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {activeStep === 2 && (
+                    <div className="max-w-3xl mx-auto">
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-xl">Upload Required Documents</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-6">
+                            <div className="grid gap-6 md:grid-cols-2">
+                              <div className="space-y-2">
+                                <label className="block text-sm font-medium">10th Mark Sheet</label>
+                                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50">
+                                  <BookOpen className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-500">Click to upload or drag and drop</p>
+                                  <p className="text-xs text-gray-500 mt-1">PDF or JPG (Max 2MB)</p>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="block text-sm font-medium">ID Proof (Aadhar Card)</label>
+                                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50">
+                                  <FileText className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-500">Click to upload or drag and drop</p>
+                                  <p className="text-xs text-gray-500 mt-1">PDF or JPG (Max 2MB)</p>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="block text-sm font-medium">Passport Size Photo</label>
+                                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50">
+                                  <FileText className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-500">Click to upload or drag and drop</p>
+                                  <p className="text-xs text-gray-500 mt-1">JPG only (Max 1MB)</p>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="block text-sm font-medium">Transfer Certificate</label>
+                                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50">
+                                  <FileText className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-500">Click to upload or drag and drop</p>
+                                  <p className="text-xs text-gray-500 mt-1">PDF or JPG (Max 2MB)</p>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-yellow-50 p-4 rounded-md border border-yellow-200">
+                              <p className="text-sm text-yellow-800">
+                                All documents must be clear and readable. Original documents will be verified at the time of admission.
+                              </p>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                      
+                      <div className="flex justify-between mt-6">
+                        <Button variant="outline" onClick={handlePrevStep}>Back</Button>
+                        <Button onClick={handleNextStep}>Continue to Payment</Button>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {activeStep === 3 && (
+                    <div className="max-w-3xl mx-auto">
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-xl">Fee Payment</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-6">
+                            <div className="bg-gray-50 p-4 rounded-md border">
+                              <h4 className="font-medium mb-2">Application Details</h4>
+                              <div className="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                  <p className="text-gray-500">Application ID</p>
+                                  <p className="font-medium">DNR-2024-7865</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-500">Name</p>
+                                  <p className="font-medium">Rajesh Kumar</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-500">Course</p>
+                                  <p className="font-medium">Computer Science Engineering</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-500">Email</p>
+                                  <p className="font-medium">rajesh@example.com</p>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            <div className="border rounded-md">
+                              <div className="p-4 border-b">
+                                <h4 className="font-medium">Fee Details</h4>
+                              </div>
+                              <div className="p-4 space-y-3">
+                                <div className="flex justify-between">
+                                  <span>Application Fee</span>
+                                  <span>₹1,000</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span>Processing Fee</span>
+                                  <span>₹200</span>
+                                </div>
+                                <div className="flex justify-between font-medium border-t pt-2 mt-2">
+                                  <span>Total Amount</span>
+                                  <span>₹1,200</span>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            <div className="border rounded-md p-4">
+                              <h4 className="font-medium mb-3">Payment Method</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <input type="radio" id="card" name="payment" className="h-4 w-4 text-primary" checked />
+                                  <label htmlFor="card">Credit/Debit Card</label>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="radio" id="upi" name="payment" className="h-4 w-4 text-primary" />
+                                  <label htmlFor="upi">UPI</label>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="radio" id="netbanking" name="payment" className="h-4 w-4 text-primary" />
+                                  <label htmlFor="netbanking">Net Banking</label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                      
+                      <div className="flex justify-between mt-6">
+                        <Button variant="outline" onClick={handlePrevStep}>Back</Button>
+                        <Button onClick={handleNextStep}>Complete Payment</Button>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {activeStep === 4 && (
+                    <div className="max-w-3xl mx-auto text-center">
+                      <div className="bg-green-50 rounded-full p-6 inline-block mb-6">
+                        <CheckCircle className="h-16 w-16 text-green-600 mx-auto" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-green-700 mb-2">Application Submitted Successfully!</h3>
+                      <p className="text-gray-600 mb-6">
+                        Your application has been received. Application ID: <span className="font-medium">DNR-2024-7865</span>
+                      </p>
+                      
+                      <Card className="mb-6">
+                        <CardContent className="p-6">
+                          <div className="text-left space-y-4">
+                            <div>
+                              <h4 className="font-medium text-gray-900">Next Steps:</h4>
+                              <ul className="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                <li>You will receive an email confirmation with your application details.</li>
+                                <li>Our admissions team will review your application and documents.</li>
+                                <li>You'll be notified about document verification and entrance test (if applicable).</li>
+                                <li>Final admission will be confirmed after document verification.</li>
+                              </ul>
+                            </div>
+                            
+                            <div className="pb-4 border-b">
+                              <h4 className="font-medium text-gray-900">Important Dates:</h4>
+                              <ul className="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                <li>Document Verification: Within 7 working days</li>
+                                <li>Entrance Test (if applicable): July 5, 2024</li>
+                                <li>Final Admission List: July 15, 2024</li>
+                              </ul>
+                            </div>
+                            
+                            <div className="flex items-center pt-2">
+                              <div className="bg-blue-100 p-2 rounded-full mr-3">
+                                <FileText className="h-5 w-5 text-blue-600" />
+                              </div>
+                              <div>
+                                <p className="text-gray-900 font-medium">For any queries, please contact:</p>
+                                <p className="text-gray-600">admissions@dnrpolytechnic.edu | +91 98765 43210</p>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                      
+                      <div className="flex flex-wrap justify-center gap-4">
+                        <Button variant="outline" onClick={() => window.print()}>
+                          Print Application
+                        </Button>
+                        <Button asChild>
+                          <Link to="/">Back to Home</Link>
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
