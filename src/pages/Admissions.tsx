@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -12,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const Admissions = () => {
   const [activeStep, setActiveStep] = useState(1);
+  const [activeTab, setActiveTab] = useState("process");
   const { toast } = useToast();
   
   const handleNextStep = () => {
@@ -31,6 +31,10 @@ const Admissions = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  const handleTabChange = (value) => {
+    setActiveTab(value);
+  };
   
   return (
     <div className="min-h-screen bg-gray-50">
@@ -41,7 +45,7 @@ const Admissions = () => {
       />
       
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <Tabs defaultValue={activeStep === 1 ? "process" : "application"} className="w-full">
+        <Tabs defaultValue={activeTab} value={activeTab} onValueChange={handleTabChange} className="w-full">
           <TabsList className="grid w-full md:w-auto md:inline-flex grid-cols-3 h-auto">
             <TabsTrigger value="process">Admission Process</TabsTrigger>
             <TabsTrigger value="eligibility">Eligibility</TabsTrigger>
@@ -151,7 +155,7 @@ const Admissions = () => {
                 </div>
                 
                 <div className="text-center">
-                  <Button size="lg" onClick={() => document.querySelector('[data-value="application"]')?.click()}>
+                  <Button size="lg" onClick={() => setActiveTab("application")}>
                     Apply Now
                   </Button>
                 </div>

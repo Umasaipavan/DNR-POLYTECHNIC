@@ -1,5 +1,5 @@
 
-import { Award, Trophy, Star, Medal, Users, Certificate, BookOpen } from 'lucide-react';
+import { Award, Trophy, Star, Medal, Users, FileCheck, BookOpen } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import PageHeader from '@/components/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,7 +20,7 @@ const achievementData = {
       title: "ISO 9001:2015 Certified",
       description: "Certified for quality management systems in educational services",
       year: "Since 2010",
-      icon: Certificate,
+      icon: FileCheck,
       image: "https://images.unsplash.com/photo-1517971129774-8a2b38fa128e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
     }
   ],
