@@ -1,20 +1,67 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import StudentPortal from './StudentPortal';
 import GlobalSearch from './GlobalSearch';
 
-// New simplified navigation items
+// New grouped navigation items with dropdowns
 const navItems = [
   { name: 'Home', path: '/' },
+  { 
+    name: 'About',
+    path: '/about',
+    dropdown: true,
+    items: [
+      { name: 'About Us', path: '/about' },
+      { name: 'Achievements', path: '/achievements' }
+    ]
+  },
+  { 
+    name: 'Academics',
+    path: '/academics',
+    dropdown: true,
+    items: [
+      { name: 'Courses', path: '/courses' },
+      { name: 'Departments', path: '/departments' }
+    ]
+  },
+  { 
+    name: 'Admissions',
+    path: '/admissions',
+    dropdown: true,
+    items: [
+      { name: 'Admissions', path: '/admissions' },
+      { name: 'Resources', path: '/resources' }
+    ]
+  },
+  { 
+    name: 'Campus Life',
+    path: '/campus-life',
+    dropdown: true,
+    items: [
+      { name: 'Facilities', path: '/facilities' },
+      { name: 'Hostel', path: '/hostel' },
+      { name: 'Activities', path: '/activities' },
+      { name: 'Gallery', path: '/gallery' },
+      { name: 'Campus Tour', path: '/campus-tour' }
+    ]
+  },
+  { name: 'Faculty', path: '/faculty' },
   { name: 'Contact', path: '/contact' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
   
   // Handle navbar background change on scroll
@@ -32,6 +79,10 @@ export default function Navbar() {
     };
   }, [scrolled]);
 
+  const toggleDropdown = (dropdownName: string) => {
+    setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName);
+  };
+  
   return (
     <nav className={cn(
       "fixed top-0 w-full z-50 transition-all duration-300",
@@ -55,18 +106,53 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-1">
             <div className="flex items-center gap-3">
               {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={cn(
-                    "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
-                    location.pathname === item.path 
-                      ? "text-white bg-blue-700 hover:bg-blue-800" 
-                      : "text-gray-700 hover:text-white hover:bg-blue-700"
-                  )}
-                >
-                  {item.name}
-                </Link>
+                item.dropdown ? (
+                  <div key={item.name} className="relative group">
+                    <button 
+                      onClick={() => toggleDropdown(item.name)}
+                      className={cn(
+                        "flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                        location.pathname === item.path 
+                          ? "text-white bg-blue-700 hover:bg-blue-800" 
+                          : "text-gray-700 hover:text-white hover:bg-blue-700"
+                      )}
+                    >
+                      {item.name}
+                      <ChevronDown className="ml-1 h-4 w-4" />
+                    </button>
+                    <div className="absolute left-0 mt-1 w-48 origin-top-left z-10 bg-white divide-y divide-gray-100 rounded-lg shadow-sm invisible group-hover:visible transition-all opacity-0 group-hover:opacity-100 duration-200">
+                      <ul className="py-2 text-sm text-gray-700">
+                        {item.items.map((subItem) => (
+                          <li key={subItem.name}>
+                            <Link
+                              to={subItem.path}
+                              className={cn(
+                                "block px-4 py-2 hover:bg-gray-100",
+                                location.pathname === subItem.path && "bg-gray-100 font-medium"
+                              )}
+                              onClick={() => setIsOpen(false)}
+                            >
+                              {subItem.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={cn(
+                      "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                      location.pathname === item.path 
+                        ? "text-white bg-blue-700 hover:bg-blue-800" 
+                        : "text-gray-700 hover:text-white hover:bg-blue-700"
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
             </div>
 
@@ -103,18 +189,51 @@ export default function Navbar() {
         <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-b border-gray-200 shadow-md">
           {navItems.map((item) => (
             <div key={item.name} className="py-1">
-              <Link
-                to={item.path}
-                className={cn(
-                  "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
-                  location.pathname === item.path
-                    ? "bg-blue-100 text-blue-700 font-medium"
-                    : "text-gray-700 hover:text-blue-600 hover:bg-gray-100"
-                )}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
+              {item.dropdown ? (
+                <div className="space-y-1">
+                  <button 
+                    onClick={() => toggleDropdown(item.name)}
+                    className="flex items-center justify-between w-full px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md"
+                  >
+                    {item.name}
+                    <ChevronDown className="h-4 w-4" />
+                  </button>
+                  
+                  <div className={cn(
+                    "pl-4 space-y-1 bg-gray-50 rounded-md py-2 transition-all duration-200",
+                    activeDropdown === item.name ? "block" : "hidden"
+                  )}>
+                    {item.items.map((subItem) => (
+                      <Link
+                        key={subItem.name}
+                        to={subItem.path}
+                        className={cn(
+                          "block px-3 py-2 rounded-md text-sm transition-colors",
+                          location.pathname === subItem.path
+                            ? "bg-blue-100 text-blue-700 font-medium"
+                            : "text-gray-700 hover:text-blue-600 hover:bg-gray-100"
+                        )}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {subItem.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  to={item.path}
+                  className={cn(
+                    "block px-3 py-2 rounded-md transition-all duration-200 hover:translate-x-1",
+                    location.pathname === item.path
+                      ? "bg-blue-100 text-blue-700 font-medium"
+                      : "text-gray-700 hover:text-blue-600 hover:bg-gray-100"
+                  )}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              )}
             </div>
           ))}
           <div className="py-2 mt-3 border-t border-gray-100">
