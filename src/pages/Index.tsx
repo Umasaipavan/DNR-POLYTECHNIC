@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -16,14 +15,12 @@ import {
   Zap,
   Laptop,
   Lightbulb,
-  Target,
-  PlayCircle
+  Target
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ApplicationForm from '@/components/ApplicationForm';
 import HeroCarousel from '@/components/HeroCarousel';
 import SEO from '@/components/SEO';
@@ -118,7 +115,6 @@ const testimonials = [
   }
 ];
 
-// New section: Key achievements
 const keyAchievements = [
   {
     title: "Industry Excellence Award 2024",
@@ -142,7 +138,6 @@ const keyAchievements = [
   }
 ];
 
-// Hero carousel images
 const carouselImages = [
   {
     url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
@@ -171,21 +166,15 @@ const carouselImages = [
 ];
 
 const Index = () => {
-  // Enhanced page entrance animation effect
   useEffect(() => {
-    // Add a class to the body when the page loads
     document.body.classList.add('page-entered');
-    
-    // Add staggered animations to elements
     const staggerItems = document.querySelectorAll('.stagger-item');
     staggerItems.forEach((item, index) => {
-      // Fix: Type casting HTMLElement to access style property
       const htmlItem = item as HTMLElement;
       htmlItem.style.animationDelay = `${(index + 1) * 100}ms`;
     });
     
     return () => {
-      // Remove the class when the component unmounts
       document.body.classList.remove('page-entered');
     };
   }, []);
