@@ -181,7 +181,7 @@ const Index = () => {
   }, []);
   
   return (
-    <div className="page-transition-wrapper overflow-hidden">
+    <div className="page-transition-wrapper overflow-hidden min-h-screen flex flex-col">
       <SEO />
       <Navbar />
       
