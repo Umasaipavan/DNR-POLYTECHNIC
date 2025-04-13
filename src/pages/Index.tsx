@@ -15,7 +15,8 @@ import {
   Zap,
   Laptop,
   Lightbulb,
-  Target
+  Target,
+  PlayCircle
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
