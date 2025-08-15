@@ -19,7 +19,7 @@ const FeaturedVideoSection: React.FC = () => {
           <div className="relative group overflow-hidden rounded-xl shadow-xl">
             <div className="aspect-w-16 aspect-h-9 bg-gray-200">
               <img 
-                src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                src="https://dnrcet.org/web/wp-content/uploads/2024/02/IMG_5617-01.jpg" 
                 alt="Campus Video Preview" 
                 className="w-full h-full object-cover brightness-[0.8] group-hover:brightness-[0.7] transition-all duration-300"
               />
