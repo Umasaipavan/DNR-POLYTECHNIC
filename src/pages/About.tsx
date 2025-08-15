@@ -34,7 +34,7 @@ const About = () => {
                     We believe that education is the foundation of a progressive society, and at DNR Polytechnic, we strive to contribute meaningfully to this noble cause. Our holistic approach to education focuses on developing not just technical expertise but also essential soft skills and ethical values.
                   </p>
                   <div className="mt-4">
-                    <p className="font-bold text-gray-800">Dr. R. Venkatesh</p>
+                    <p className="font-bold text-gray-800">Dr.B.V.S.VARMA</p>
                     <p className="text-gray-600">Principal, DNR Polytechnic</p>
                   </div>
                 </div>

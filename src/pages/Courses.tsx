@@ -16,7 +16,7 @@ const coursesData = [
     title: 'Diploma in Computer Science Engineering',
     description: 'Learn programming, data structures, algorithms, and computer architecture for a successful tech career.',
     duration: '3 years',
-    capacity: '60 seats',
+    capacity: '120 seats',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop',
     featured: true
   },

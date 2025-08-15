@@ -1,0 +1,84 @@
+/* components/Departments.css */
+
+.departments-container {
+    min-height: 100vh;
+    background-color: #f9fafb;
+  }
+  
+  .content-wrapper {
+    padding-top: 4rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .card-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding: 3rem 0;
+  }
+  
+  .department-card {
+    transition: box-shadow 0.3s ease;
+  }
+  .department-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  }
+  
+  .department-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .icon {
+    width: 24px;
+    height: 24px;
+    color: #4f46e5; /* Primary color */
+  }
+  
+  .icon-small {
+    width: 16px;
+    height: 16px;
+    color: #4b5563; /* Gray */
+  }
+  
+  .department-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .hod-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #4b5563;
+    margin-bottom: 0.5rem;
+  }
+  
+  .student-count {
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
+  
+  .section-title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  
+  .info-list {
+    list-style: disc inside;
+    font-size: 0.875rem;
+    color: #4b5563;
+  }
+  
+  .learn-more-btn {
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
